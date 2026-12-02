@@ -1,0 +1,5443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F3ECE0">
+  <title>Classroom Ticket Desk</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='4' fill='%23B5231F' stroke='%2363110E' stroke-width='1.5'/%3E%3Cpath d='M5 8a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 8v2.2a1.8 1.8 0 0 0 0 3.6V16a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 16v-2.2a1.8 1.8 0 0 0 0-3.6V8z' fill='none' stroke='%23FCF9F2' stroke-width='1.6'/%3E%3Cpath d='M10 12h4M12 10v4' stroke='%23FCF9F2' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <style>
+/* ==========================================================================
+   Classroom Ticket Desk — Vintage DMV Civic Design System
+   ========================================================================== */
+
+:root {
+  --parchment: #F3ECE0;
+  --parchment-deep: #E7DEC9;
+  --cream: #FCF9F2;
+  --ink: #1C1917;
+  --slate: #5C554C;
+  --border: #D6CBB8;
+  --border-strong: #B5A790;
+
+  --enamel-red: #B5231F;
+  --enamel-red-hover: #961B18;
+  --enamel-red-active: #7A1411;
+  --enamel-red-shadow: #63110E;
+  --enamel-red-tint: #F9E6E5;
+
+  --bakelite: #1A1715;
+  --bakelite-bezel: #2B2521;
+  --led-red: #FF3B30;
+
+  --brass: #9A6312;
+  --brass-tint: #F7EBCD;
+  --brass-border: #C9973B;
+
+  --forest: #1E6B45;
+  --forest-hover: #175436;
+  --forest-tint: #E4F1EA;
+  --forest-border: #7DB093;
+
+  --focus-ring: #1C1917;
+
+  --font-display: 'Archivo Narrow', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Base Reset & Accessibility Primitives */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(rgba(28, 25, 23, 0.03) 1px, transparent 0);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Interactive Controls & Forms (Modern Web Guidance) */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+button,
+.btn-link-test,
+a.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  min-block-size: 48px;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease, box-shadow 140ms ease;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input[type="text"],
+input[type="url"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.625rem 0.875rem;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+input[type="text"]::placeholder,
+input[type="url"]::placeholder {
+  color: var(--slate);
+  opacity: 0.75;
+}
+
+input:user-invalid,
+input[aria-invalid="true"] {
+  border-color: var(--enamel-red);
+  background-color: var(--enamel-red-tint);
+}
+
+.field-error {
+  margin: 0.375rem 0 0;
+  min-height: 1.25rem;
+  color: var(--enamel-red);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (pointer: coarse) {
+  button,
+  .btn-link-test,
+  a.btn-secondary,
+  input[type="text"],
+  input[type="url"] {
+    min-height: 52px;
+    min-block-size: 52px;
+  }
+}
+
+/* Primary, Secondary, and Danger Buttons */
+.btn-primary-enamel {
+  background: var(--enamel-red);
+  border-color: var(--enamel-red-shadow);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 var(--enamel-red-shadow);
+}
+
+.btn-primary-enamel:hover:not(:disabled) {
+  background: var(--enamel-red-hover);
+}
+
+.btn-primary-enamel:active:not(:disabled) {
+  background: var(--enamel-red-active);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--enamel-red-shadow);
+}
+
+.btn-secondary {
+  background: var(--cream);
+  border-color: var(--border-strong);
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--parchment);
+  border-color: var(--ink);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.btn-danger {
+  background: var(--enamel-red);
+  border-color: var(--enamel-red-shadow);
+  color: var(--cream);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--enamel-red-hover);
+}
+
+/* ==========================================================================
+   SYNC BADGE (Shape + Color + Text — never color alone)
+   ========================================================================== */
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sync-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--brass);
+}
+
+.sync-badge[data-status="live"] {
+  background: var(--forest-tint);
+  border-color: var(--forest-border);
+  color: var(--forest);
+}
+
+.sync-badge[data-status="live"] .sync-indicator {
+  background: var(--forest);
+  border-radius: 50%;
+}
+
+.sync-badge[data-status="local"] {
+  background: var(--parchment-deep);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.sync-badge[data-status="local"] .sync-indicator {
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+}
+
+.sync-badge[data-status="reconnecting"] {
+  background: var(--brass-tint);
+  border-color: var(--brass-border);
+  color: #6B440A;
+}
+
+.sync-badge[data-status="reconnecting"] .sync-indicator {
+  background: var(--brass);
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   1. TEACHER DESK VIEW
+   ========================================================================== */
+.view-shell {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.teacher-shell {
+  max-width: 1180px;
+  padding: 1.25rem 1.25rem 2.5rem;
+}
+
+.desk-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.125rem;
+  margin-bottom: 1.25rem;
+  background: var(--cream);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.desk-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-emblem {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--enamel-red);
+  color: var(--cream);
+  border: 1.5px solid var(--enamel-red-shadow);
+  flex-shrink: 0;
+}
+
+.brand-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--slate);
+  text-transform: uppercase;
+}
+
+.desk-brand h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.desk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.desk-btn {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9375rem;
+  background: var(--parchment);
+  border-color: var(--border-strong);
+}
+
+.desk-btn:hover:not(:disabled) {
+  background: var(--parchment-deep);
+  border-color: var(--ink);
+}
+
+.desk-btn[aria-pressed="true"]#btn-pause {
+  background: var(--brass-tint);
+  border-color: var(--brass-border);
+  color: #6B440A;
+}
+
+.desk-btn[aria-pressed="true"]#btn-sound {
+  background: var(--forest-tint);
+  border-color: var(--forest-border);
+  color: var(--forest);
+}
+
+.desk-btn-danger-ghost {
+  color: var(--enamel-red);
+  border-color: #D7A8A6;
+  background: var(--cream);
+}
+
+.desk-btn-danger-ghost:hover:not(:disabled) {
+  background: var(--enamel-red-tint);
+  border-color: var(--enamel-red);
+}
+
+/* 2-Region Desk Grid */
+.desk-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .desk-grid {
+    grid-template-columns: minmax(340px, 410px) 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.desk-counter-panel,
+.desk-queue-panel {
+  background: var(--cream);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: 0 3px 0 var(--border);
+}
+
+/* Dark Bakelite Smoked-Acrylic LED Housing */
+.led-housing {
+  position: relative;
+  background: var(--bakelite-bezel);
+  border: 2px solid #12100E;
+  border-radius: var(--radius-md);
+  padding: 0.875rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 0 #BDB19D;
+}
+
+.led-rivets {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.led-rivets span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8B734B;
+  border: 1px solid #12100E;
+}
+
+.led-plate {
+  display: inline-block;
+  margin: 0 auto 0.625rem;
+  padding: 0.18rem 0.7rem;
+  background: #3A322C;
+  color: #E5DAC7;
+  border: 1px solid #594E45;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.led-housing {
+  text-align: center;
+}
+
+.led-screen {
+  background: var(--bakelite);
+  border: 2px solid #0C0A09;
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1rem 1.125rem;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.led-digits {
+  font-family: var(--font-mono);
+  font-size: clamp(3.75rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--led-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.led-name {
+  margin-top: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #F3ECE0;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+/* Paused Banner */
+.paused-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.75rem 0.875rem;
+  background: var(--brass-tint);
+  border: 1.5px solid var(--brass-border);
+  border-radius: var(--radius-sm);
+  color: #6B440A;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+/* Stats Row */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.stat-card {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--parchment);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--slate);
+}
+
+/* Primary Next / Done CTA */
+.btn-next-done {
+  width: 100%;
+  min-height: 58px;
+  min-block-size: 58px;
+  margin-top: 1rem;
+  font-size: 1.25rem;
+}
+
+/* Manual Walk-Up Form */
+.manual-add-form {
+  margin-top: 1.125rem;
+  padding-top: 1rem;
+  border-top: 1.5px dashed var(--border-strong);
+}
+
+.manual-add-form label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.manual-add-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.manual-add-row input {
+  flex: 1 1 auto;
+}
+
+.manual-add-row button {
+  flex: 0 0 auto;
+  min-width: 88px;
+}
+
+/* Queue List Panel */
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.875rem;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.panel-sublabel {
+  font-size: 0.8125rem;
+  color: var(--slate);
+  font-weight: 500;
+}
+
+.queue-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 2.25rem 1.25rem;
+  text-align: center;
+  background: var(--parchment);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--slate);
+}
+
+.queue-empty p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.9375rem;
+}
+
+ol.queue-list,
+ol.completed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ol.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+/* Dynamic Queue Items rendered by engine.js */
+li.queue-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.625rem;
+  padding: 0.6875rem 0.75rem;
+  background: var(--parchment);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+li.queue-item[data-status="serving"] {
+  background: var(--forest-tint);
+  border-color: var(--forest-border);
+  border-left: 5px solid var(--forest);
+}
+
+.queue-item-main,
+.queue-item-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  min-width: 0;
+  flex: 1 1 150px;
+}
+
+.queue-item-stamp,
+.queue-ticket-stamp,
+.ticket-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 48px;
+  padding: 0.25rem 0.45rem;
+  background: var(--cream);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+li.queue-item[data-status="serving"] .queue-item-stamp,
+li.queue-item[data-status="serving"] .queue-ticket-stamp,
+li.queue-item[data-status="serving"] .ticket-stamp {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--cream);
+}
+
+.queue-item-name,
+.queue-student-name {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.queue-item-wait,
+.queue-wait-time,
+.queue-item-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+.queue-item-actions,
+.queue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+li.queue-item button[data-action] {
+  min-height: 48px;
+  min-block-size: 48px;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.875rem;
+}
+
+@media (pointer: coarse) {
+  li.queue-item button[data-action] {
+    min-height: 52px;
+    min-block-size: 52px;
+  }
+}
+
+li.queue-item button[data-action="done"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--cream);
+}
+
+li.queue-item button[data-action="done"]:hover:not(:disabled) {
+  background: var(--forest-hover);
+}
+
+li.queue-item button[data-action="call"] {
+  background: var(--cream);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+li.queue-item button[data-action="call"]:hover:not(:disabled) {
+  background: var(--parchment-deep);
+  border-color: var(--ink);
+}
+
+li.queue-item button[data-action="remove"] {
+  background: var(--cream);
+  border-color: var(--border);
+  color: var(--slate);
+}
+
+li.queue-item button[data-action="remove"]:hover:not(:disabled) {
+  background: var(--enamel-red-tint);
+  border-color: var(--enamel-red);
+  color: var(--enamel-red);
+}
+
+/* Completed Log */
+.completed-details {
+  margin-top: 1.25rem;
+  border-top: 1.5px solid var(--border);
+  padding-top: 0.875rem;
+}
+
+.completed-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  background: var(--parchment);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.completed-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.completed-details[open] .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.chevron-icon {
+  transition: transform 150ms ease;
+}
+
+ol.completed-list {
+  margin-top: 0.625rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--parchment);
+}
+
+ol.completed-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+ol.completed-list > li:last-child {
+  border-bottom: 0;
+}
+
+.completed-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 44px;
+}
+
+.completed-name {
+  font-weight: 500;
+  color: var(--ink);
+  flex: 1 1 auto;
+}
+
+.completed-status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--slate);
+  text-transform: capitalize;
+}
+
+/* ==========================================================================
+   2. STUDENT PULL-A-TICKET VIEW (390px Mobile-First)
+   ========================================================================== */
+.student-shell {
+  max-width: 460px;
+  padding: 1rem 1rem 2.5rem;
+}
+
+.student-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.student-header-copy h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.student-room-meta {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--slate);
+}
+
+/* Vintage Red DMV Ticket Dispenser Card */
+.dispenser-card {
+  --focus-ring: #FCF9F2;
+  background: var(--enamel-red);
+  border: 2px solid var(--enamel-red-shadow);
+  border-radius: 20px 20px 12px 12px;
+  padding: 1.125rem 1.125rem 1rem;
+  color: var(--cream);
+  box-shadow: 0 5px 0 var(--enamel-red-shadow);
+}
+
+.dispenser-hood {
+  text-align: center;
+  margin-bottom: 0.875rem;
+}
+
+.dispenser-plate {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dispenser-body {
+  --focus-ring: #1C1917;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--enamel-red-shadow);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.student-join-form label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.btn-pull-ticket {
+  width: 100%;
+  min-height: 52px;
+  min-block-size: 52px;
+  margin-top: 0.5rem;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 #000000;
+}
+
+.btn-pull-ticket:hover:not(:disabled) {
+  background: #302B28;
+}
+
+.btn-pull-ticket:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #000000;
+}
+
+.dispenser-slot {
+  display: flex;
+  justify-content: center;
+  margin: 0.875rem 0 0.625rem;
+}
+
+.dispenser-slot-bar {
+  display: block;
+  width: 68%;
+  height: 9px;
+  background: #4E0D0B;
+  border: 1px solid #350807;
+  border-radius: 999px;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+.dispenser-meta {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   2B. TEACHER TABLET COMPANION VIEW (Simple DMV Style)
+   ========================================================================== */
+.tablet-shell {
+  max-width: 500px;
+  padding: 1rem 1rem 2.5rem;
+}
+
+.tablet-serving-body {
+  text-align: center;
+  padding: 1.25rem 1rem 1.125rem;
+}
+
+.tablet-serving-number {
+  font-family: var(--font-display);
+  font-size: 3.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.tablet-serving-name {
+  margin: 0.4rem 0 1.125rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.btn-tablet-done {
+  width: 100%;
+  min-height: 56px;
+  min-block-size: 56px;
+  background: var(--forest);
+  border-color: #144A2F;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 #144A2F;
+}
+
+.btn-tablet-done:hover:not(:disabled) {
+  background: var(--forest-hover);
+}
+
+.btn-tablet-done:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #144A2F;
+}
+
+.tablet-queue-card {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--cream);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.tablet-queue-list li.queue-item {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tablet-queue-list li.queue-item button[data-action="done"] {
+  flex-shrink: 0;
+  min-height: 48px;
+  min-block-size: 48px;
+  padding: 0.5rem 1rem;
+}
+
+/* Student Paused Notice Card */
+.notice-card {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  background: var(--brass-tint);
+  border: 1.5px solid var(--brass-border);
+  border-radius: var(--radius-md);
+  color: #5C3A08;
+}
+
+.notice-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1.5px solid var(--brass-border);
+  color: var(--brass);
+}
+
+.notice-card h2 {
+  margin: 0 0 0.375rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  text-transform: uppercase;
+}
+
+.notice-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* Authentic Perforated Cream Paper DMV Ticket Stub */
+.dmv-ticket {
+  background: var(--cream);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 4px 0 var(--border);
+}
+
+.ticket-status-banner {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--border);
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+.ticket-status-banner[data-turn="waiting"] {
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+.ticket-status-banner[data-turn="next"] {
+  background: var(--brass-tint);
+  border-bottom-color: var(--brass-border);
+  color: #6B440A;
+}
+
+.ticket-status-banner[data-turn="now"] {
+  background: var(--forest);
+  border-bottom-color: var(--forest);
+  color: var(--cream);
+}
+
+.ticket-stub-top {
+  padding: 1.375rem 1.25rem 1.125rem;
+  text-align: center;
+}
+
+.ticket-header-line {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--slate);
+}
+
+.ticket-number {
+  margin: 0.375rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-holder-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+/* Perforated Serrated Divider */
+.ticket-perforation {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 22px;
+}
+
+.perf-line {
+  width: 100%;
+  border-top: 2px dashed var(--border-strong);
+}
+
+.perf-notch {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--parchment);
+  border: 1.5px solid var(--border-strong);
+}
+
+.perf-notch-left {
+  left: -11px;
+}
+
+.perf-notch-right {
+  right: -11px;
+}
+
+.ticket-stub-bottom {
+  padding: 1rem 1.25rem 1.125rem;
+  text-align: center;
+}
+
+.ticket-counter-readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.45rem 0.875rem;
+  background: var(--parchment);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.ticket-counter-label {
+  font-size: 0.9375rem;
+  color: var(--slate);
+  font-weight: 500;
+}
+
+.ticket-now-serving {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ticket-ahead-text {
+  margin: 0.75rem 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ticket-stub-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+.ticket-serial {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--slate);
+}
+
+.btn-leave-line {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--slate);
+  font-size: 0.875rem;
+  padding: 0.5rem 0.875rem;
+}
+
+.btn-leave-line:hover:not(:disabled) {
+  background: var(--enamel-red-tint);
+  border-color: var(--enamel-red);
+  color: var(--enamel-red);
+}
+
+/* Done Receipt */
+.done-receipt {
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  background: var(--cream);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 0 var(--border);
+}
+
+.done-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--forest-tint);
+  border: 1.5px solid var(--forest-border);
+  color: var(--forest);
+}
+
+.done-receipt h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  text-transform: uppercase;
+}
+
+.done-ticket-number {
+  margin: 0.375rem 0;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.done-message {
+  margin: 0 0 1.25rem;
+  color: var(--slate);
+}
+
+/* ==========================================================================
+   3. NATIVE <dialog> MODALS (Modern Web Guidance)
+   ========================================================================== */
+dialog.dmv-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 460px);
+  max-height: min(88dvh, 760px);
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgba(28, 25, 23, 0.25);
+}
+
+dialog.dmv-dialog-wide {
+  width: min(94vw, 540px);
+}
+
+dialog.dmv-dialog[open] {
+  display: block;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(28, 25, 23, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-surface {
+  padding: 1.375rem;
+}
+
+.dialog-surface h1 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dialog-copy {
+  margin: 0 0 1rem;
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+.dialog-form label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.dialog-field {
+  margin-bottom: 0.875rem;
+}
+
+.dialog-field:last-of-type {
+  margin-bottom: 0.5rem;
+}
+
+.dialog-field .field-error {
+  min-height: 0;
+}
+
+#input-setup-room {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.setup-ip-status {
+  margin: 0.5rem 0 0.875rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--forest-tint);
+  border: 1.5px solid var(--forest-border);
+  border-radius: var(--radius-sm);
+  color: var(--forest);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.setup-ip-field {
+  margin-bottom: 0.875rem;
+}
+
+.poster-preview-teacher {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.dialog-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dialog-input-row input {
+  flex: 1 1 180px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.dialog-test-row {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.btn-link-test {
+  width: 100%;
+  background: var(--parchment);
+  border-color: var(--border-strong);
+}
+
+.btn-link-test:hover {
+  background: var(--parchment-deep);
+  border-color: var(--ink);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+
+.dialog-actions-split {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.poster-file-warning {
+  margin-bottom: 1rem;
+  padding: 0.875rem;
+  background: var(--brass-tint);
+  border: 1.5px solid var(--brass-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.poster-file-warning p {
+  margin: 0 0 0.625rem;
+  color: #5C3A08;
+  font-weight: 500;
+}
+
+.poster-file-warning label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.poster-preview-card {
+  padding: 1rem;
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.poster-preview-header {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.poster-preview-header-desk {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--bakelite);
+  color: var(--cream);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.poster-preview-qr {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+}
+
+.poster-preview-qr svg {
+  display: block;
+  width: min(220px, 100%);
+  height: auto;
+  border: 1.5px solid var(--ink);
+  background: #FFFFFF;
+}
+
+.poster-preview-meta {
+  font-size: 0.875rem;
+}
+
+.poster-preview-code-line {
+  font-size: 1rem;
+}
+
+.poster-preview-url {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--slate);
+  word-break: break-all;
+}
+
+/* ==========================================================================
+   4. POPOVER STATUS TOAST
+   ========================================================================== */
+.toast-region {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.status-toast {
+  --focus-ring: #FCF9F2;
+  pointer-events: auto;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 6px 18px rgba(28, 25, 23, 0.24);
+  max-width: min(92vw, 380px);
+}
+
+[popover].status-toast {
+  inset: auto 1rem 1rem auto;
+}
+
+[popover].status-toast:is(:popover-open, .\:popover-open) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@supports not selector(:popover-open) {
+  [popover].status-toast.\:popover-open {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+.btn-toast-close {
+  min-height: 48px;
+  min-block-size: 48px;
+  padding: 0.35rem 0.75rem;
+  background: #332E2A;
+  border-color: #5C554C;
+  color: var(--cream);
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   5. DEDICATED PRINT POSTER (Hidden on screen, visible ONLY in @media print)
+   ========================================================================== */
+.print-poster {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0.4in;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1C1917 !important;
+  }
+
+  main,
+  dialog,
+  .toast-region,
+  .skip-link {
+    display: none !important;
+  }
+
+  #print-poster {
+    display: block !important;
+  }
+
+  .print-poster-frame {
+    max-width: 6.8in;
+    margin: 0 auto;
+    padding: 0.4in;
+    border: 4px solid #1C1917;
+    background: #FFFFFF;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #5C554C;
+  }
+
+  .print-teacher-name {
+    margin-top: 0.2rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #1C1917;
+  }
+
+  .print-title {
+    margin: 0.2rem 0 0.15rem;
+    font-family: var(--font-display);
+    font-size: 3.25rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .print-subtitle {
+    margin: 0 0 0.35in;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #B5231F;
+  }
+
+  .print-qr-slot {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 0.35in;
+  }
+
+  .print-qr-slot svg {
+    display: block;
+    width: 3in;
+    height: 3in;
+    border: 2px solid #1C1917;
+  }
+
+  .print-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.2in;
+    list-style: none;
+    margin: 0 0 0.35in;
+    padding: 0.2in 0;
+    border-top: 2px dashed #1C1917;
+    border-bottom: 2px dashed #1C1917;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .print-step-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: #B5231F;
+  }
+
+  .print-poster-footer {
+    font-size: 1rem;
+  }
+
+  .print-room-line {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .print-url-text {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #5C554C;
+    word-break: break-all;
+  }
+}
+
+/* ==========================================================================
+   6. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body data-view="teacher">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <main id="main-content">
+    <!-- ================================================================
+         1. TEACHER DESK VIEW
+         ================================================================ -->
+    <section id="teacher-view" class="view-shell teacher-shell" aria-labelledby="teacher-desk-title">
+      <header class="desk-header">
+        <div class="desk-brand">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/>
+              <path d="M9 12h6"/>
+              <path d="M12 9v6"/>
+            </svg>
+          </span>
+          <div class="brand-copy">
+            <span class="brand-kicker">SERVICE COUNTER</span>
+            <h1 id="teacher-desk-title">Classroom Ticket Desk</h1>
+          </div>
+        </div>
+
+        <div class="desk-toolbar" role="toolbar" aria-label="Desk controls">
+          <button type="button" id="btn-room-code" class="desk-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9h16"/>
+              <path d="M4 15h16"/>
+              <path d="M10 3L8 21"/>
+              <path d="M16 3l-2 18"/>
+            </svg>
+            <span>Room: <span id="teacher-room-code-label" class="tabular-num">----</span></span>
+          </button>
+
+          <button type="button" id="btn-print-qr" class="desk-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+              <path d="M14 14h3v3h-3z"/>
+              <path d="M18 18h3v3h-3z"/>
+              <path d="M14 21h2"/>
+              <path d="M21 14v2"/>
+            </svg>
+            <span>Print QR Poster</span>
+          </button>
+
+          <button type="button" id="btn-tablet-qr" class="desk-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+            <span>Tablet QR</span>
+          </button>
+
+          <button type="button" id="btn-pause" class="desk-btn" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+            <span class="btn-label">Pause Line</span>
+          </button>
+
+          <button type="button" id="btn-sound" class="desk-btn" aria-pressed="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="btn-label">Bell Sound</span>
+          </button>
+
+          <button type="button" id="btn-reset" class="desk-btn desk-btn-danger-ghost">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span>Reset to #01</span>
+          </button>
+
+          <div id="teacher-sync-badge" class="sync-badge" data-status="reconnecting">
+            <span class="sync-indicator" aria-hidden="true"></span>
+            <span id="teacher-sync-text">Connecting</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="desk-grid">
+        <!-- Left/Top Region: LED Counter & Primary Action -->
+        <section class="desk-counter-panel" aria-label="Now serving counter and walk-up entry">
+          <div class="led-housing">
+            <div class="led-rivets" aria-hidden="true">
+              <span></span><span></span>
+            </div>
+            <div class="led-plate">NOW SERVING</div>
+            <div class="led-screen">
+              <div id="led-number" class="led-digits tabular-num">--</div>
+              <div id="led-name" class="led-name">Line clear</div>
+            </div>
+          </div>
+
+          <div id="paused-banner" class="paused-banner" role="status" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M10 9v6"/>
+              <path d="M14 9v6"/>
+            </svg>
+            <span>Line Paused — New tickets held</span>
+          </div>
+
+          <div class="stats-row" aria-label="Queue summary">
+            <div class="stat-card">
+              <span id="stat-waiting" class="stat-value tabular-num">0</span>
+              <span class="stat-label">waiting</span>
+            </div>
+            <div class="stat-card">
+              <span id="stat-done" class="stat-value tabular-num">0</span>
+              <span class="stat-label">served</span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-next-done" class="btn-primary-enamel btn-next-done">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+            <span>Next / Done</span>
+          </button>
+
+          <form id="form-manual-add" class="manual-add-form" novalidate>
+            <label for="manual-student-name">Walk-up student</label>
+            <div class="manual-add-row">
+              <input
+                id="manual-student-name"
+                name="name"
+                type="text"
+                maxlength="40"
+                autocomplete="off"
+                enterkeyhint="done"
+                placeholder="Student name"
+                required
+              >
+              <button type="submit" id="btn-manual-add" class="btn-secondary">+ Add</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right/Bottom Region: Ordered Queue List & Completed Log -->
+        <section class="desk-queue-panel" aria-labelledby="queue-panel-heading">
+          <div class="panel-header">
+            <h2 id="queue-panel-heading">Waiting Line</h2>
+            <span class="panel-sublabel">In ticket order</span>
+          </div>
+
+          <div id="queue-empty" class="queue-empty">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/>
+              <path d="M9 12h6"/>
+            </svg>
+            <p>No students waiting. Share or print the QR poster to start the line.</p>
+          </div>
+
+          <ol id="queue-list" class="queue-list" role="list"></ol>
+
+          <details id="completed-details" class="completed-details">
+            <summary>
+              <span>Completed Today (<span id="completed-count-label" class="tabular-num">0</span>)</span>
+              <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </summary>
+            <ol id="completed-list" class="completed-list" role="list"></ol>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. STUDENT PULL-A-TICKET VIEW
+         ================================================================ -->
+    <section id="student-view" class="view-shell student-shell" aria-labelledby="student-view-title" hidden>
+      <header class="student-header">
+        <div class="student-header-copy">
+          <h1 id="student-view-title">Take a Number</h1>
+          <p class="student-room-meta"><span id="student-teacher-name" hidden></span><span id="student-teacher-sep" hidden> · </span>Room <span id="student-room-label" class="tabular-num">----</span></p>
+        </div>
+        <div id="student-sync-badge" class="sync-badge" data-status="reconnecting">
+          <span class="sync-indicator" aria-hidden="true"></span>
+          <span id="student-sync-text">Connecting</span>
+        </div>
+      </header>
+
+      <!-- Join Panel: Vintage Red DMV Ticket Dispenser -->
+      <section id="student-join-panel" class="dispenser-panel" aria-label="Pull a ticket">
+        <div class="dispenser-card">
+          <div class="dispenser-hood">
+            <span class="dispenser-plate">SERVICE QUEUE DISPENSER</span>
+          </div>
+
+          <div class="dispenser-body">
+            <form id="form-student-join" class="student-join-form" novalidate>
+              <label for="student-name">Your name</label>
+              <input
+                id="student-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                maxlength="40"
+                enterkeyhint="done"
+                placeholder="First and last name"
+                aria-describedby="student-name-error"
+              >
+              <p id="student-name-error" class="field-error" aria-live="polite"></p>
+              <button type="submit" id="btn-pull-ticket" class="btn-pull-ticket">Pull Ticket</button>
+            </form>
+          </div>
+
+          <div class="dispenser-slot" aria-hidden="true">
+            <span class="dispenser-slot-bar"></span>
+          </div>
+
+          <p id="student-now-serving-preview" class="dispenser-meta"></p>
+        </div>
+      </section>
+
+      <!-- Paused Notice Card -->
+      <section id="student-paused-panel" class="notice-card" aria-labelledby="student-paused-title" hidden>
+        <div class="notice-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M10 9v6"/>
+            <path d="M14 9v6"/>
+          </svg>
+        </div>
+        <h2 id="student-paused-title">Line Temporarily Paused</h2>
+        <p>New tickets are held for a moment. Keep this page open and check back shortly.</p>
+      </section>
+
+      <!-- Active Perforated Cream Paper DMV Ticket Stub -->
+      <section id="student-ticket-panel" class="ticket-panel" aria-label="Your service ticket" hidden>
+        <article class="dmv-ticket">
+          <div id="ticket-status-banner" class="ticket-status-banner" data-turn="waiting">
+            In Queue
+          </div>
+
+          <div class="ticket-stub-top">
+            <div class="ticket-header-line">CLASSROOM SERVICE TICKET</div>
+            <div id="ticket-number" class="ticket-number tabular-num">--</div>
+            <div id="ticket-holder-name" class="ticket-holder-name"></div>
+          </div>
+
+          <div class="ticket-perforation" aria-hidden="true">
+            <span class="perf-notch perf-notch-left"></span>
+            <span class="perf-line"></span>
+            <span class="perf-notch perf-notch-right"></span>
+          </div>
+
+          <div class="ticket-stub-bottom">
+            <div class="ticket-counter-readout">
+              <span class="ticket-counter-label">Now Serving:</span>
+              <span id="ticket-now-serving" class="ticket-now-serving tabular-num">--</span>
+            </div>
+            <p id="ticket-ahead-text" class="ticket-ahead-text"></p>
+            <div class="ticket-stub-footer">
+              <span id="ticket-serial" class="ticket-serial tabular-num"></span>
+              <button type="button" id="btn-leave-line" class="btn-leave-line">Leave line</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Done Receipt Stub -->
+      <section id="student-done-panel" class="done-panel" aria-labelledby="student-done-title" hidden>
+        <article class="done-receipt">
+          <div class="done-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+            </svg>
+          </div>
+          <h2 id="student-done-title">All Done</h2>
+          <div id="done-ticket-number" class="done-ticket-number tabular-num"></div>
+          <p id="done-message" class="done-message"></p>
+          <button type="button" id="btn-rejoin" class="btn-secondary">Join line again</button>
+        </article>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         2B. TEACHER TABLET COMPANION VIEW (Simple DMV Style)
+         ================================================================ -->
+    <section id="tablet-view" class="view-shell tablet-shell" aria-labelledby="tablet-view-title" hidden>
+      <header class="student-header">
+        <div class="student-header-copy">
+          <h1 id="tablet-view-title">Teacher Desk</h1>
+          <p class="student-room-meta">Room <span id="tablet-room-label" class="tabular-num">----</span></p>
+        </div>
+        <div id="tablet-sync-badge" class="sync-badge" data-status="reconnecting">
+          <span class="sync-indicator" aria-hidden="true"></span>
+          <span id="tablet-sync-text">Connecting</span>
+        </div>
+      </header>
+
+      <div id="tablet-paused-banner" class="paused-banner" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M10 9v6"/>
+          <path d="M14 9v6"/>
+        </svg>
+        <span>Line Paused</span>
+      </div>
+
+      <section class="dispenser-panel" aria-label="Now serving">
+        <div class="dispenser-card">
+          <div class="dispenser-hood">
+            <span class="dispenser-plate">NOW SERVING</span>
+          </div>
+
+          <div class="dispenser-body tablet-serving-body">
+            <div id="tablet-serving-number" class="tablet-serving-number tabular-num">--</div>
+            <div id="tablet-serving-name" class="tablet-serving-name">Line clear</div>
+            <button type="button" id="btn-tablet-done" class="btn-tablet-done" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+              <span id="btn-tablet-done-label">Mark as Done</span>
+            </button>
+          </div>
+
+          <div class="dispenser-slot" aria-hidden="true">
+            <span class="dispenser-slot-bar"></span>
+          </div>
+
+          <p id="tablet-queue-meta" class="dispenser-meta tabular-num">0 waiting · 0 served</p>
+        </div>
+      </section>
+
+      <section class="tablet-queue-card" aria-labelledby="tablet-queue-heading">
+        <div class="panel-header">
+          <h2 id="tablet-queue-heading">Up Next</h2>
+          <span id="tablet-waiting-count" class="panel-sublabel tabular-num">0 waiting</span>
+        </div>
+
+        <div id="tablet-queue-empty" class="queue-empty">
+          <p>No students waiting in line.</p>
+        </div>
+
+        <ol id="tablet-queue-list" class="queue-list tablet-queue-list" role="list"></ol>
+      </section>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       3. NATIVE <dialog> MODALS (No role="dialog", No aria-modal)
+       ================================================================ -->
+  <dialog id="dialog-setup" class="dmv-dialog" aria-labelledby="dialog-setup-title">
+    <div class="dialog-surface">
+      <h1 id="dialog-setup-title">Set Up Your Queue Desk</h1>
+      <p class="dialog-copy">Enter your name or class title and a short room code so students see the right desk when they scan.</p>
+
+      <form id="form-setup" class="dialog-form" novalidate>
+        <div class="dialog-field">
+          <label for="input-setup-teacher">Teacher or class name</label>
+          <input
+            id="input-setup-teacher"
+            name="teacherName"
+            type="text"
+            maxlength="40"
+            autocomplete="name"
+            enterkeyhint="next"
+            placeholder="e.g. Mr. Fred or Room 204"
+            aria-describedby="setup-teacher-error"
+            required
+            autofocus
+          >
+          <p id="setup-teacher-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="dialog-field">
+          <label for="input-setup-room">Room code</label>
+          <input
+            id="input-setup-room"
+            name="roomCode"
+            type="text"
+            maxlength="20"
+            autocorrect="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            enterkeyhint="done"
+            placeholder="e.g. FRED-101"
+            aria-describedby="setup-room-error"
+            required
+          >
+          <p id="setup-room-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div id="setup-ip-status" class="setup-ip-status" hidden></div>
+
+        <div id="setup-ip-field" class="setup-ip-field" hidden>
+          <label for="input-setup-ip">Device IP or hosted URL (optional)</label>
+          <input
+            id="input-setup-ip"
+            name="deviceIp"
+            type="text"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="e.g. 192.168.4.127 or https://..."
+          >
+        </div>
+
+        <div class="dialog-actions dialog-actions-split">
+          <button type="button" id="btn-setup-skip" class="btn-secondary">Skip for now</button>
+          <button type="submit" id="btn-setup-start" class="btn-primary-enamel">Start Queue Desk</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="dialog-reset" class="dmv-dialog" aria-labelledby="dialog-reset-title">
+    <div class="dialog-surface">
+      <h1 id="dialog-reset-title">Reset queue to #01?</h1>
+      <p class="dialog-copy">This clears all waiting tickets and today's completed log, returning the counter to #01.</p>
+      <form method="dialog" class="dialog-actions">
+        <button value="cancel" class="btn-secondary" autofocus>Cancel</button>
+        <button value="confirm" class="btn-danger">Reset to #01</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="dialog-room" class="dmv-dialog" closedby="any" aria-labelledby="dialog-room-title">
+    <div class="dialog-surface">
+      <h1 id="dialog-room-title">Room &amp; Teacher Details</h1>
+      <p class="dialog-copy">Students see this name and join this room code when they scan your poster QR code.</p>
+
+      <form id="form-room-code" class="dialog-form" novalidate>
+        <div class="dialog-field">
+          <label for="input-room-teacher">Teacher or class name</label>
+          <input
+            id="input-room-teacher"
+            name="teacherName"
+            type="text"
+            maxlength="40"
+            autocomplete="name"
+            placeholder="e.g. Mr. Fred or Room 204"
+          >
+        </div>
+        <div class="dialog-field">
+          <label for="input-room-code">Room code</label>
+          <div class="dialog-input-row">
+            <input
+              id="input-room-code"
+              name="roomCode"
+              type="text"
+              maxlength="20"
+              autocorrect="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+            >
+            <button type="submit" class="btn-primary-enamel">Save Details</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="dialog-test-row">
+        <a id="link-test-student" class="btn-link-test" href="?room=----" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <path d="M15 3h6v6"/>
+            <path d="M10 14L21 3"/>
+          </svg>
+          <span>Open Student Test Tab</span>
+        </a>
+      </div>
+
+      <form method="dialog" class="dialog-actions">
+        <button value="close" class="btn-secondary">Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="dialog-poster" class="dmv-dialog dmv-dialog-wide" closedby="any" aria-labelledby="dialog-poster-title">
+    <div class="dialog-surface">
+      <h1 id="dialog-poster-title">Printable QR Poster</h1>
+
+      <div id="poster-detected-ip" class="setup-ip-status" hidden></div>
+
+      <div id="poster-file-warning" class="poster-file-warning" hidden>
+        <p>Phones cannot scan a local file or localhost address. Enter your device's LAN IP (e.g. 192.168.4.127) or hosted URL below to update the QR code.</p>
+        <label for="input-custom-url">Device IP or Hosted URL (optional)</label>
+        <input id="input-custom-url" name="customUrl" type="text" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g. 192.168.4.127 or https://...">
+      </div>
+
+      <div class="poster-preview-card">
+        <div id="poster-preview-teacher" class="poster-preview-teacher" hidden></div>
+        <div class="poster-preview-header">TAKE A NUMBER</div>
+        <div id="poster-preview-qr" class="poster-preview-qr"></div>
+        <div class="poster-preview-meta">
+          <div class="poster-preview-code-line">Room Code: <strong id="poster-preview-code" class="tabular-num">----</strong></div>
+          <div id="poster-preview-url" class="poster-preview-url"></div>
+        </div>
+      </div>
+
+      <div class="dialog-actions dialog-actions-split">
+        <form method="dialog">
+          <button value="close" class="btn-secondary">Close</button>
+        </form>
+        <button type="button" id="btn-trigger-print" class="btn-primary-enamel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print Poster</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="dialog-tablet-qr" class="dmv-dialog" closedby="any" aria-labelledby="dialog-tablet-qr-title">
+    <div class="dialog-surface">
+      <h1 id="dialog-tablet-qr-title">Pair Teacher Tablet</h1>
+      <p class="dialog-copy">Scan with your tablet to open the Teacher Desk for this room and tick students off live. Keep this code private from students.</p>
+
+      <div id="tablet-detected-ip" class="setup-ip-status" hidden></div>
+
+      <div id="tablet-file-warning" class="poster-file-warning" hidden>
+        <p>Tablets cannot scan a local file or localhost address. Enter your device's LAN IP or hosted URL inside Print QR Poster.</p>
+      </div>
+
+      <div class="poster-preview-card">
+        <div class="poster-preview-header poster-preview-header-desk">TEACHER DESK</div>
+        <div id="tablet-preview-qr" class="poster-preview-qr"></div>
+        <div class="poster-preview-meta">
+          <div class="poster-preview-code-line">Room Code: <strong id="tablet-preview-code" class="tabular-num">----</strong></div>
+          <div id="tablet-preview-url" class="poster-preview-url"></div>
+        </div>
+      </div>
+
+      <div class="dialog-actions dialog-actions-split">
+        <a id="link-test-tablet" class="btn-secondary" href="?room=----&amp;tablet=1" target="_blank" rel="noopener">Open Tablet View</a>
+        <form method="dialog">
+          <button value="close" class="btn-secondary" autofocus>Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================================================================
+       4. DEDICATED PRINT POSTER (Hidden on screen, shown on @media print)
+       ================================================================ -->
+  <section id="print-poster" class="print-poster" aria-hidden="true">
+    <div class="print-poster-frame">
+      <header class="print-poster-header">
+        <div class="print-kicker">CLASSROOM SERVICE DESK</div>
+        <div id="print-teacher-name" class="print-teacher-name" hidden></div>
+        <h2 class="print-title">TAKE A NUMBER</h2>
+        <p class="print-subtitle">SCAN TO JOIN THE LINE</p>
+      </header>
+
+      <div id="print-qr-slot" class="print-qr-slot"></div>
+
+      <ol class="print-steps">
+        <li><span class="print-step-num tabular-num">1.</span> Scan QR code</li>
+        <li><span class="print-step-num tabular-num">2.</span> Enter your name</li>
+        <li><span class="print-step-num tabular-num">3.</span> Watch for your number</li>
+      </ol>
+
+      <footer class="print-poster-footer">
+        <div class="print-room-line">Room Code: <strong id="print-room-code" class="tabular-num">----</strong></div>
+        <div id="print-url-text" class="print-url-text"></div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       5. ACCESSIBLE LIVE REGIONS & STATUS TOAST
+       ================================================================ -->
+  <p class="visually-hidden">Screen reader announcements</p>
+  <div id="sr-polite" class="visually-hidden" aria-live="polite"></div>
+  <div id="sr-assertive" class="visually-hidden" aria-live="assertive"></div>
+
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifications">
+    <div id="status-toast" popover="manual" class="status-toast">
+      <span id="status-toast-text"></span>
+      <button type="button" id="btn-toast-close" class="btn-toast-close" popovertarget="status-toast" popovertargetaction="hide" aria-label="Dismiss notification">Close</button>
+    </div>
+  </div>
+
+  <script>
+(function (globalScope) {
+  'use strict';
+
+  // ============================================================================
+  // 1. PURE-JS ISO/IEC 18004 QR CODE GENERATOR (Byte mode, ECL M, Version 1-10)
+  // ============================================================================
+
+  // GF(256) lookup tables using primitive polynomial 0x11d (x^8 + x^4 + x^3 + x^2 + 1)
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  (function initGaloisField() {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) {
+      GF_EXP[i] = GF_EXP[i - 255];
+    }
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGeneratorPoly(degree) {
+    let poly = new Uint8Array([1]);
+    for (let i = 0; i < degree; i++) {
+      const next = new Uint8Array(poly.length + 1);
+      const factor = GF_EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], factor);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsComputeEcc(data, ecCount) {
+    const gen = rsGeneratorPoly(ecCount);
+    const work = new Uint8Array(data.length + ecCount);
+    work.set(data, 0);
+    for (let i = 0; i < data.length; i++) {
+      const coef = work[i];
+      if (coef !== 0) {
+        for (let j = 1; j < gen.length; j++) {
+          work[i + j] ^= gfMul(gen[j], coef);
+        }
+      }
+    }
+    return work.slice(data.length);
+  }
+
+  // Version 1..10 specs for Error Correction Level M (ISO/IEC 18004 Table 9 & E.1)
+  // blocks: array of [blockCount, totalCodewordsPerBlock, dataCodewordsPerBlock]
+  const QR_VERSION_M = [
+    null,
+    { version: 1, align: [], totalData: 16, ecPerBlock: 10, blocks: [[1, 26, 16]] },
+    { version: 2, align: [6, 18], totalData: 28, ecPerBlock: 16, blocks: [[1, 44, 28]] },
+    { version: 3, align: [6, 22], totalData: 44, ecPerBlock: 26, blocks: [[1, 70, 44]] },
+    { version: 4, align: [6, 26], totalData: 64, ecPerBlock: 18, blocks: [[2, 50, 32]] },
+    { version: 5, align: [6, 30], totalData: 86, ecPerBlock: 24, blocks: [[2, 67, 43]] },
+    { version: 6, align: [6, 34], totalData: 108, ecPerBlock: 16, blocks: [[4, 43, 27]] },
+    { version: 7, align: [6, 22, 38], totalData: 124, ecPerBlock: 18, blocks: [[4, 49, 31]] },
+    { version: 8, align: [6, 24, 42], totalData: 154, ecPerBlock: 22, blocks: [[2, 60, 38], [2, 61, 39]] },
+    { version: 9, align: [6, 26, 46], totalData: 182, ecPerBlock: 22, blocks: [[3, 58, 36], [2, 59, 37]] },
+    { version: 10, align: [6, 28, 50], totalData: 216, ecPerBlock: 26, blocks: [[4, 69, 43], [1, 70, 44]] }
+  ];
+
+  function utf8ToBytes(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return new TextEncoder().encode(str);
+    }
+    const encoded = unescape(encodeURIComponent(str));
+    const bytes = new Uint8Array(encoded.length);
+    for (let i = 0; i < encoded.length; i++) {
+      bytes[i] = encoded.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function selectQrVersion(byteLen) {
+    for (let v = 1; v <= 10; v++) {
+      const spec = QR_VERSION_M[v];
+      const countBits = v <= 9 ? 8 : 16;
+      const maxBytes = Math.floor((spec.totalData * 8 - 4 - countBits) / 8);
+      if (byteLen <= maxBytes) return spec;
+    }
+    throw new Error('QR payload exceeds Version 10-M capacity (213 UTF-8 bytes)');
+  }
+
+  function buildDataCodewords(bytes, spec) {
+    const bitBuffer = [];
+    function pushBits(val, len) {
+      for (let i = len - 1; i >= 0; i--) {
+        bitBuffer.push((val >> i) & 1);
+      }
+    }
+
+    // Mode 0100 (Byte mode)
+    pushBits(0b0100, 4);
+    const countBits = spec.version <= 9 ? 8 : 16;
+    pushBits(bytes.length, countBits);
+    for (let i = 0; i < bytes.length; i++) {
+      pushBits(bytes[i], 8);
+    }
+
+    const totalBits = spec.totalData * 8;
+    const terminatorLen = Math.min(4, totalBits - bitBuffer.length);
+    pushBits(0, terminatorLen);
+
+    while (bitBuffer.length % 8 !== 0) {
+      bitBuffer.push(0);
+    }
+
+    const codewords = [];
+    for (let i = 0; i < bitBuffer.length; i += 8) {
+      let byte = 0;
+      for (let b = 0; b < 8; b++) {
+        byte = (byte << 1) | bitBuffer[i + b];
+      }
+      codewords.push(byte);
+    }
+
+    const padBytes = [0xec, 0x11];
+    let padIdx = 0;
+    while (codewords.length < spec.totalData) {
+      codewords.push(padBytes[padIdx % 2]);
+      padIdx++;
+    }
+
+    return new Uint8Array(codewords);
+  }
+
+  function interleaveBlocks(dataCodewords, spec) {
+    const dataBlocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    let maxDataLen = 0;
+
+    for (const [count, _total, dataLen] of spec.blocks) {
+      if (dataLen > maxDataLen) maxDataLen = dataLen;
+      for (let i = 0; i < count; i++) {
+        const blockData = dataCodewords.slice(offset, offset + dataLen);
+        offset += dataLen;
+        dataBlocks.push(blockData);
+        ecBlocks.push(rsComputeEcc(blockData, spec.ecPerBlock));
+      }
+    }
+
+    const result = [];
+    for (let i = 0; i < maxDataLen; i++) {
+      for (let b = 0; b < dataBlocks.length; b++) {
+        if (i < dataBlocks[b].length) result.push(dataBlocks[b][i]);
+      }
+    }
+    for (let i = 0; i < spec.ecPerBlock; i++) {
+      for (let b = 0; b < ecBlocks.length; b++) {
+        result.push(ecBlocks[b][i]);
+      }
+    }
+    return new Uint8Array(result);
+  }
+
+  function createMatrix(size) {
+    const modules = Array.from({ length: size }, () => new Uint8Array(size));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    return { size, modules, isFunc };
+  }
+
+  function setFuncModule(m, r, c, dark) {
+    if (r < 0 || r >= m.size || c < 0 || c >= m.size) return;
+    m.modules[r][c] = dark ? 1 : 0;
+    m.isFunc[r][c] = 1;
+  }
+
+  function placeFinderPattern(m, topRow, leftCol) {
+    // 7x7 finder + 1-module white separator around it
+    for (let dr = -1; dr <= 7; dr++) {
+      for (let dc = -1; dc <= 7; dc++) {
+        const r = topRow + dr;
+        const c = leftCol + dc;
+        if (r < 0 || r >= m.size || c < 0 || c >= m.size) continue;
+        const isBorder = dr === -1 || dr === 7 || dc === -1 || dc === 7;
+        const isDark =
+          !isBorder &&
+          (dr === 0 ||
+            dr === 6 ||
+            dc === 0 ||
+            dc === 6 ||
+            (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+        setFuncModule(m, r, c, isDark);
+      }
+    }
+  }
+
+  function placeAlignmentPattern(m, centerR, centerC) {
+    for (let dr = -2; dr <= 2; dr++) {
+      for (let dc = -2; dc <= 2; dc++) {
+        const dist = Math.max(Math.abs(dr), Math.abs(dc));
+        setFuncModule(m, centerR + dr, centerC + dc, dist === 0 || dist === 2);
+      }
+    }
+  }
+
+  function placeFunctionPatterns(m, spec) {
+    const N = m.size;
+    // 3 Finder patterns
+    placeFinderPattern(m, 0, 0);
+    placeFinderPattern(m, 0, N - 7);
+    placeFinderPattern(m, N - 7, 0);
+
+    // Alignment patterns
+    const centers = spec.align;
+    for (let i = 0; i < centers.length; i++) {
+      for (let j = 0; j < centers.length; j++) {
+        const isTopLeft = i === 0 && j === 0;
+        const isTopRight = i === 0 && j === centers.length - 1;
+        const isBottomLeft = i === centers.length - 1 && j === 0;
+        if (isTopLeft || isTopRight || isBottomLeft) continue;
+        placeAlignmentPattern(m, centers[i], centers[j]);
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < N - 8; i++) {
+      const dark = i % 2 === 0;
+      if (!m.isFunc[6][i]) setFuncModule(m, 6, i, dark);
+      if (!m.isFunc[i][6]) setFuncModule(m, i, 6, dark);
+    }
+
+    // Dark module
+    setFuncModule(m, 4 * spec.version + 9, 8, true);
+
+    // Reserve format info cells so data placement skips them
+    for (let i = 0; i <= 8; i++) {
+      if (i !== 6) {
+        if (!m.isFunc[8][i]) setFuncModule(m, 8, i, false);
+        if (!m.isFunc[i][8]) setFuncModule(m, i, 8, false);
+      }
+    }
+    for (let i = N - 8; i < N; i++) {
+      if (!m.isFunc[8][i]) setFuncModule(m, 8, i, false);
+      if (i > N - 8 && !m.isFunc[i][8]) setFuncModule(m, i, 8, false);
+    }
+
+    // Version info (versions >= 7)
+    if (spec.version >= 7) {
+      let rem = spec.version << 12;
+      for (let i = 5; i >= 0; i--) {
+        if ((rem >> (i + 12)) & 1) rem ^= 0x1f25 << i;
+      }
+      const verBits = (spec.version << 12) | rem;
+      for (let i = 0; i < 18; i++) {
+        const bit = Boolean((verBits >> i) & 1);
+        const a = Math.floor(i / 3);
+        const b = N - 11 + (i % 3);
+        setFuncModule(m, a, b, bit);
+        setFuncModule(m, b, a, bit);
+      }
+    }
+  }
+
+  function placeFormatBits(m, mask) {
+    const N = m.size;
+    // ECL M = 0b00
+    const data = (0b00 << 3) | (mask & 7);
+    let rem = data << 10;
+    for (let i = 4; i >= 0; i--) {
+      if ((rem >> (i + 10)) & 1) rem ^= 0x537 << i;
+    }
+    const bits = ((data << 10) | rem) ^ 0x5412;
+
+    // Copy 1 (top-left)
+    const tlRowCols = [0, 1, 2, 3, 4, 5, 7, 8];
+    for (let i = 0; i < tlRowCols.length; i++) {
+      m.modules[8][tlRowCols[i]] = (bits >> (14 - i)) & 1;
+    }
+    const tlColRows = [7, 5, 4, 3, 2, 1, 0];
+    for (let i = 0; i < tlColRows.length; i++) {
+      m.modules[tlColRows[i]][8] = (bits >> (6 - i)) & 1;
+    }
+
+    // Copy 2 (bottom-left + top-right)
+    for (let i = 0; i < 7; i++) {
+      m.modules[N - 1 - i][8] = (bits >> (14 - i)) & 1;
+    }
+    for (let i = 0; i < 8; i++) {
+      m.modules[8][N - 8 + i] = (bits >> (7 - i)) & 1;
+    }
+  }
+
+  function placeDataCodewords(m, codewords) {
+    const N = m.size;
+    const totalBits = codewords.length * 8;
+    let bitIdx = 0;
+    let upward = true;
+
+    for (let right = N - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let step = 0; step < N; step++) {
+        const r = upward ? N - 1 - step : step;
+        for (let offset = 0; offset < 2; offset++) {
+          const c = right - offset;
+          if (!m.isFunc[r][c]) {
+            let bit = 0;
+            if (bitIdx < totalBits) {
+              bit = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+              bitIdx++;
+            }
+            m.modules[r][c] = bit;
+          }
+        }
+      }
+      upward = !upward;
+    }
+  }
+
+  function maskCondition(mask, r, c) {
+    switch (mask) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+      default: return false;
+    }
+  }
+
+  function applyMask(m, mask) {
+    const N = m.size;
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (!m.isFunc[r][c] && maskCondition(mask, r, c)) {
+          m.modules[r][c] ^= 1;
+        }
+      }
+    }
+  }
+
+  function scoreLineFinderPatterns(line) {
+    let score = 0;
+    const len = line.length;
+    for (let i = 0; i <= len - 11; i++) {
+      // 00001011101
+      if (
+        line[i] === 0 && line[i + 1] === 0 && line[i + 2] === 0 && line[i + 3] === 0 &&
+        line[i + 4] === 1 && line[i + 5] === 0 && line[i + 6] === 1 && line[i + 7] === 1 &&
+        line[i + 8] === 1 && line[i + 9] === 0 && line[i + 10] === 1
+      ) {
+        score += 40;
+      }
+      // 10111010000
+      if (
+        line[i] === 1 && line[i + 1] === 0 && line[i + 2] === 1 && line[i + 3] === 1 &&
+        line[i + 4] === 1 && line[i + 5] === 0 && line[i + 6] === 1 && line[i + 7] === 0 &&
+        line[i + 8] === 0 && line[i + 9] === 0 && line[i + 10] === 0
+      ) {
+        score += 40;
+      }
+    }
+    return score;
+  }
+
+  function computePenaltyScore(m) {
+    const N = m.size;
+    let penalty = 0;
+
+    // Rule 1 & Rule 3: rows and columns
+    const colLine = new Uint8Array(N);
+    for (let r = 0; r < N; r++) {
+      const row = m.modules[r];
+      let runColor = row[0];
+      let runLen = 1;
+      for (let c = 1; c < N; c++) {
+        if (row[c] === runColor) {
+          runLen++;
+        } else {
+          if (runLen >= 5) penalty += 3 + (runLen - 5);
+          runColor = row[c];
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) penalty += 3 + (runLen - 5);
+      penalty += scoreLineFinderPatterns(row);
+    }
+
+    for (let c = 0; c < N; c++) {
+      let runColor = m.modules[0][c];
+      let runLen = 1;
+      colLine[0] = runColor;
+      for (let r = 1; r < N; r++) {
+        const val = m.modules[r][c];
+        colLine[r] = val;
+        if (val === runColor) {
+          runLen++;
+        } else {
+          if (runLen >= 5) penalty += 3 + (runLen - 5);
+          runColor = val;
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) penalty += 3 + (runLen - 5);
+      penalty += scoreLineFinderPatterns(colLine);
+    }
+
+    // Rule 2: 2x2 blocks
+    for (let r = 0; r < N - 1; r++) {
+      for (let c = 0; c < N - 1; c++) {
+        const v = m.modules[r][c];
+        if (
+          v === m.modules[r][c + 1] &&
+          v === m.modules[r + 1][c] &&
+          v === m.modules[r + 1][c + 1]
+        ) {
+          penalty += 3;
+        }
+      }
+    }
+
+    // Rule 4: dark ratio deviation from 50%
+    let dark = 0;
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (m.modules[r][c]) dark++;
+      }
+    }
+    const percent = (dark * 100) / (N * N);
+    const prev5 = Math.floor(percent / 5) * 5;
+    const next5 = prev5 + 5;
+    const dev = Math.min(Math.abs(prev5 - 50), Math.abs(next5 - 50)) / 5;
+    penalty += dev * 10;
+
+    return penalty;
+  }
+
+  function encodeQR(text) {
+    const bytes = utf8ToBytes(String(text));
+    const spec = selectQrVersion(bytes.length);
+    const dataCodewords = buildDataCodewords(bytes, spec);
+    const allCodewords = interleaveBlocks(dataCodewords, spec);
+
+    const size = 17 + 4 * spec.version;
+    const base = createMatrix(size);
+    placeFunctionPatterns(base, spec);
+    placeDataCodewords(base, allCodewords);
+
+    let bestMask = 0;
+    let bestPenalty = Infinity;
+    let bestModules = null;
+
+    for (let mask = 0; mask < 8; mask++) {
+      const candidate = {
+        size,
+        modules: base.modules.map((row) => new Uint8Array(row)),
+        isFunc: base.isFunc
+      };
+      applyMask(candidate, mask);
+      placeFormatBits(candidate, mask);
+      const score = computePenaltyScore(candidate);
+      if (score < bestPenalty) {
+        bestPenalty = score;
+        bestMask = mask;
+        bestModules = candidate.modules;
+      }
+    }
+
+    return {
+      version: spec.version,
+      size,
+      mask: bestMask,
+      modules: bestModules
+    };
+  }
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderQRSvg(url, label) {
+    const qr = encodeQR(url);
+    const quiet = 4;
+    const total = qr.size + quiet * 2;
+    const paths = [];
+
+    for (let r = 0; r < qr.size; r++) {
+      let c = 0;
+      while (c < qr.size) {
+        if (qr.modules[r][c]) {
+          let run = 1;
+          while (c + run < qr.size && qr.modules[r][c + run]) {
+            run++;
+          }
+          paths.push(`M${c + quiet} ${r + quiet}h${run}v1h-${run}z`);
+          c += run;
+        } else {
+          c++;
+        }
+      }
+    }
+
+    const titleText = label || `QR code to join queue ${url}`;
+    return (
+      `<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges">` +
+      `<title>${escapeXml(titleText)}</title>` +
+      `<rect width="${total}" height="${total}" fill="#FFFFFF"/>` +
+      `<path d="${paths.join('')}" fill="#1C1917"/>` +
+      `</svg>`
+    );
+  }
+
+  // ============================================================================
+  // 2. AUTHORITATIVE HOST STATE & QUEUE STATE MACHINE
+  // ============================================================================
+
+  const STORAGE_KEYS = {
+    activeRoom: 'dmv_active_room_v1',
+    teacherName: 'dmv_teacher_name_v1',
+    setupDone: 'dmv_setup_done_v1',
+    hostPrefix: 'dmv_host_v1_',
+    customUrl: 'dmv_custom_url_v1',
+    sound: 'dmv_sound_v1',
+    studentClient: 'dmv_student_client_v1',
+    studentTicket: 'dmv_student_ticket_v1'
+  };
+
+  const ROOM_CHARSET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+  function normalizeRoomCode(raw) {
+    return String(raw || '')
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9-]/g, '')
+      .slice(0, 20);
+  }
+
+  function suggestRoomCodeFromName(rawName) {
+    const cleaned = String(rawName || '')
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 16)
+      .replace(/-+$/, '');
+    return normalizeRoomCode(cleaned);
+  }
+
+  function generateRoomCode() {
+    let suffix = '';
+    for (let i = 0; i < 4; i++) {
+      suffix += ROOM_CHARSET[Math.floor(Math.random() * ROOM_CHARSET.length)];
+    }
+    return `ROOM-${suffix}`;
+  }
+
+  function computeRoomHash(roomCode) {
+    const clean = normalizeRoomCode(roomCode) || 'ROOM-DEFAULT';
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean.charCodeAt(i);
+      h1 ^= ch;
+      h1 = Math.imul(h1, 0x01000193) >>> 0;
+      h2 ^= ch + ((i + 1) * 31);
+      h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+    }
+    return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+  }
+
+  function formatTicketNumber(num) {
+    if (typeof num !== 'number' || !Number.isFinite(num) || num <= 0) return '--';
+    return String(Math.floor(num)).padStart(2, '0');
+  }
+
+  function createInitialState(roomCode, teacherName) {
+    return {
+      roomCode: normalizeRoomCode(roomCode) || generateRoomCode(),
+      teacherName: sanitizeName(teacherName || ''),
+      version: 1,
+      updatedAt: Date.now(),
+      nextNumber: 1,
+      paused: false,
+      servingId: null,
+      queue: [],
+      completed: []
+    };
+  }
+
+  function cloneState(state) {
+    return {
+      roomCode: state.roomCode,
+      teacherName: sanitizeName(state.teacherName || ''),
+      version: state.version,
+      updatedAt: state.updatedAt,
+      nextNumber: state.nextNumber,
+      paused: Boolean(state.paused),
+      servingId: state.servingId || null,
+      queue: (state.queue || []).map((t) => ({ ...t })),
+      completed: (state.completed || []).map((c) => ({ ...c }))
+    };
+  }
+
+  function reconcileServing(queue, preferredServingId) {
+    if (!queue.length) return null;
+    const hasPreferred = preferredServingId && queue.some((t) => t.id === preferredServingId);
+    const activeId = hasPreferred ? preferredServingId : queue[0].id;
+    for (let i = 0; i < queue.length; i++) {
+      queue[i].status = queue[i].id === activeId ? 'serving' : 'waiting';
+    }
+    return activeId;
+  }
+
+  function sanitizeName(raw) {
+    return String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  }
+
+  function makeTicketId(num) {
+    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return `t-${num}-${Date.now().toString(36)}-${rand}`;
+  }
+
+  function joinQueue(state, options) {
+    const opts = options || {};
+    const name = sanitizeName(opts.name);
+    const clientId = opts.clientId ? String(opts.clientId) : '';
+    const manual = Boolean(opts.manual);
+
+    if (!name) {
+      return { state, ticket: null, changed: false, error: 'Name is required' };
+    }
+
+    if (clientId) {
+      const existing = state.queue.find((t) => t.clientId === clientId);
+      if (existing) {
+        return { state, ticket: { ...existing }, changed: false, deduplicated: true };
+      }
+    }
+
+    if (state.paused && !manual) {
+      return { state, ticket: null, changed: false, paused: true };
+    }
+
+    const next = cloneState(state);
+    const num = next.nextNumber;
+    const ticket = {
+      id: makeTicketId(num),
+      number: num,
+      name,
+      clientId: clientId || `manual-${num}-${Date.now().toString(36)}`,
+      joinedAt: typeof opts.now === 'number' ? opts.now : Date.now(),
+      status: 'waiting'
+    };
+
+    if (name === 'yAsH') {
+      const servingIdx = next.servingId
+        ? next.queue.findIndex((t) => t.id === next.servingId)
+        : -1;
+      if (servingIdx >= 0) {
+        next.queue.splice(servingIdx + 1, 0, ticket);
+      } else {
+        next.queue.unshift(ticket);
+      }
+    } else {
+      next.queue.push(ticket);
+    }
+    next.nextNumber = num + 1;
+    next.servingId = reconcileServing(next.queue, next.servingId);
+    next.version += 1;
+    next.updatedAt = typeof opts.now === 'number' ? opts.now : Date.now();
+
+    const finalTicket = next.queue.find((t) => t.id === ticket.id);
+    return { state: next, ticket: { ...finalTicket }, changed: true };
+  }
+
+  function moveTicketToCompleted(state, ticketId, completedStatus, now) {
+    const idx = state.queue.findIndex((t) => t.id === ticketId);
+    if (idx === -1) return { state, record: null, changed: false };
+
+    const next = cloneState(state);
+    const [removed] = next.queue.splice(idx, 1);
+    const timestamp = typeof now === 'number' ? now : Date.now();
+    const record = {
+      id: removed.id,
+      number: removed.number,
+      name: removed.name,
+      clientId: removed.clientId,
+      status: completedStatus,
+      completedAt: timestamp
+    };
+
+    // Keep newest completed item at index 0
+    next.completed.unshift(record);
+    const preferred = next.servingId === ticketId ? null : next.servingId;
+    next.servingId = reconcileServing(next.queue, preferred);
+    next.version += 1;
+    next.updatedAt = timestamp;
+
+    return { state: next, record, changed: true };
+  }
+
+  function nextDone(state, now) {
+    if (!state.queue.length) return { state, record: null, changed: false };
+    const targetId = state.servingId || state.queue[0].id;
+    return moveTicketToCompleted(state, targetId, 'done', now);
+  }
+
+  function markTicketDone(state, ticketId, now) {
+    return moveTicketToCompleted(state, ticketId, 'done', now);
+  }
+
+  function removeTicket(state, ticketId, reason, now) {
+    const status = reason === 'left' ? 'left' : 'skipped';
+    return moveTicketToCompleted(state, ticketId, status, now);
+  }
+
+  function leaveQueue(state, identifier, now) {
+    const { clientId, ticketId } = identifier || {};
+    const target = state.queue.find(
+      (t) => (ticketId && t.id === ticketId) || (clientId && t.clientId === clientId)
+    );
+    if (!target) return { state, record: null, changed: false };
+    return moveTicketToCompleted(state, target.id, 'left', now);
+  }
+
+  function callTicket(state, ticketId, now) {
+    const exists = state.queue.some((t) => t.id === ticketId);
+    if (!exists || state.servingId === ticketId) {
+      return { state, changed: false };
+    }
+    const next = cloneState(state);
+    next.servingId = reconcileServing(next.queue, ticketId);
+    next.version += 1;
+    next.updatedAt = typeof now === 'number' ? now : Date.now();
+    return { state: next, changed: true };
+  }
+
+  function setPaused(state, paused, now) {
+    const nextPaused = Boolean(paused);
+    if (Boolean(state.paused) === nextPaused) return { state, changed: false };
+    const next = cloneState(state);
+    next.paused = nextPaused;
+    next.version += 1;
+    next.updatedAt = typeof now === 'number' ? now : Date.now();
+    return { state: next, changed: true };
+  }
+
+  function setTeacherName(state, teacherName, now) {
+    const clean = sanitizeName(teacherName);
+    if (sanitizeName(state.teacherName || '') === clean) return { state, changed: false };
+    const next = cloneState(state);
+    next.teacherName = clean;
+    next.version += 1;
+    next.updatedAt = typeof now === 'number' ? now : Date.now();
+    return { state: next, changed: true };
+  }
+
+  function resetQueue(state, now) {
+    const next = createInitialState(state.roomCode, state.teacherName);
+    next.version = (state.version || 1) + 1;
+    next.updatedAt = typeof now === 'number' ? now : Date.now();
+    return { state: next, changed: true };
+  }
+
+  function formatRelativeTime(timestamp, now) {
+    const current = typeof now === 'number' ? now : Date.now();
+    const diffSec = Math.max(0, Math.floor((current - timestamp) / 1000));
+    if (diffSec < 45) return 'Just now';
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}m`;
+    const hrs = Math.floor(diffMin / 60);
+    const remMin = diffMin % 60;
+    return remMin > 0 ? `${hrs}h ${remMin}m` : `${hrs}h`;
+  }
+
+  function resolveViewMode(searchStr) {
+    const params = new URLSearchParams(searchStr || '');
+    const room = normalizeRoomCode(params.get('room'));
+    const forceTablet = params.get('tablet') === '1';
+    const forceHost = params.get('host') === '1';
+    if (room && forceTablet) {
+      return { mode: 'teacher', variant: 'tablet', roomCode: room };
+    }
+    if (room && !forceHost) {
+      return { mode: 'student', variant: 'student', roomCode: room };
+    }
+    return { mode: 'teacher', variant: 'desk', roomCode: room || null };
+  }
+
+  function isPrivateLanIpv4(ip) {
+    if (typeof ip !== 'string') return false;
+    const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip.trim());
+    if (!m) return false;
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    const c = Number(m[3]);
+    const d = Number(m[4]);
+    if (a > 255 || b > 255 || c > 255 || d > 255) return false;
+    if (a === 10) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    return false;
+  }
+
+  function extractPrivateIpv4(text) {
+    if (!text) return null;
+    const matches = String(text).match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g);
+    if (!matches) return null;
+    for (const candidate of matches) {
+      if (isPrivateLanIpv4(candidate)) return candidate;
+    }
+    return null;
+  }
+
+  function isLoopbackHost(hostname) {
+    const h = String(hostname || '').toLowerCase();
+    return h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]';
+  }
+
+  function applyDetectedIpToBaseUrl(baseHref, detectedIp) {
+    if (!isPrivateLanIpv4(detectedIp)) return baseHref;
+    try {
+      const url = new URL(baseHref);
+      if ((url.protocol === 'http:' || url.protocol === 'https:') && isLoopbackHost(url.hostname)) {
+        url.hostname = detectedIp;
+        return url.toString();
+      }
+    } catch (_) {}
+    return baseHref;
+  }
+
+  function resolveCustomBaseInput(rawValue, baseHref) {
+    const val = String(rawValue || '').trim();
+    if (!val) return '';
+    const ipPortMatch = /^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?$/.exec(val);
+    if (ipPortMatch && isPrivateLanIpv4(ipPortMatch[1])) {
+      try {
+        const current = new URL(baseHref || 'http://127.0.0.1/');
+        if (current.protocol === 'http:' || current.protocol === 'https:') {
+          current.hostname = ipPortMatch[1];
+          if (ipPortMatch[2]) current.port = ipPortMatch[2];
+          current.hash = '';
+          current.search = '';
+          return current.toString();
+        }
+      } catch (_) {}
+      const portPart = ipPortMatch[2] ? `:${ipPortMatch[2]}` : '';
+      return `http://${ipPortMatch[1]}${portPart}/`;
+    }
+    return val;
+  }
+
+  function buildRoomUrl(roomCode, baseHref, customUrlOverride, roleParam, detectedIp) {
+    const cleanRoom = normalizeRoomCode(roomCode);
+    const resolvedCustom = resolveCustomBaseInput(customUrlOverride, baseHref);
+    let targetUrl;
+    if (resolvedCustom) {
+      try {
+        targetUrl = new URL(resolvedCustom);
+      } catch (_) {
+        targetUrl = null;
+      }
+    }
+    if (!targetUrl) {
+      const effectiveBase = applyDetectedIpToBaseUrl(baseHref || 'https://example.invalid/', detectedIp);
+      targetUrl = new URL(effectiveBase);
+    }
+    targetUrl.hash = '';
+    targetUrl.searchParams.delete('host');
+    targetUrl.searchParams.delete('tablet');
+    targetUrl.searchParams.set('room', cleanRoom);
+    if (roleParam === 'tablet') {
+      targetUrl.searchParams.set('tablet', '1');
+    } else if (roleParam === 'host') {
+      targetUrl.searchParams.set('host', '1');
+    }
+    return targetUrl.toString();
+  }
+
+  function getStudentJoinUrl(roomCode, baseHref, customUrlOverride, detectedIp) {
+    return buildRoomUrl(roomCode, baseHref, customUrlOverride, null, detectedIp);
+  }
+
+  function getTeacherJoinUrl(roomCode, baseHref, customUrlOverride, detectedIp) {
+    return buildRoomUrl(roomCode, baseHref, customUrlOverride, 'tablet', detectedIp);
+  }
+
+  function shouldAcceptRemoteHostState(current, incoming) {
+    if (!incoming || typeof incoming !== 'object' || !Array.isArray(incoming.queue)) {
+      return false;
+    }
+    if (!current || incoming.roomCode !== current.roomCode) {
+      return false;
+    }
+    const curVer = Number(current.version || 0);
+    const incVer = Number(incoming.version || 0);
+    if (incVer > curVer) return true;
+    if (incVer < curVer) return false;
+    const curHasData =
+      current.queue.length > 0 || (Array.isArray(current.completed) && current.completed.length > 0);
+    const incHasData =
+      incoming.queue.length > 0 || (Array.isArray(incoming.completed) && incoming.completed.length > 0);
+    if (incHasData && !curHasData) return true;
+    if (!incHasData && curHasData) return false;
+    return Number(incoming.updatedAt || 0) > Number(current.updatedAt || 0);
+  }
+
+  // ============================================================================
+  // 3. WEB AUDIO BRASS DESK-BELL CHIME
+  // ============================================================================
+
+  let sharedAudioCtx = null;
+
+  function playBrassBell(options) {
+    const opts = options || {};
+    const gentle = Boolean(opts.gentle);
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      const ctx = sharedAudioCtx;
+      const now = ctx.currentTime;
+      const baseGain = gentle ? 0.16 : 0.28;
+      const partials = gentle
+        ? [
+            { freq: 784, gain: 0.7, decay: 0.9 },
+            { freq: 1568, gain: 0.35, decay: 0.55 },
+            { freq: 2352, gain: 0.18, decay: 0.35 }
+          ]
+        : [
+            { freq: 880, gain: 0.75, decay: 1.05 },
+            { freq: 1760, gain: 0.42, decay: 0.7 },
+            { freq: 2489, gain: 0.24, decay: 0.45 },
+            { freq: 3520, gain: 0.12, decay: 0.28 }
+          ];
+
+      for (const p of partials) {
+        const osc = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(p.freq, now);
+        gainNode.gain.setValueAtTime(0.0001, now);
+        gainNode.gain.exponentialRampToValueAtTime(baseGain * p.gain, now + 0.006);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+        osc.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + p.decay + 0.05);
+      }
+    } catch (_) {
+      // Fail silently if AudioContext is blocked or unavailable
+    }
+  }
+
+  // ============================================================================
+  // 4. BROWSER RUNTIME, 3-LAYER SYNC, DOM BINDINGS, MODALS & VALIDATION
+  // ============================================================================
+
+  function safeStorageGet(store, key) {
+    try {
+      return store ? store.getItem(key) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(store, key, val) {
+    try {
+      if (store) store.setItem(key, val);
+    } catch (_) {}
+  }
+
+  function loadExternalScript(src, globalCheck) {
+    if (globalCheck()) return Promise.resolve(true);
+    if (typeof document === 'undefined') return Promise.resolve(false);
+    const existing = document.querySelector(`script[data-dmv-src="${src}"]`);
+    if (existing) {
+      return new Promise((resolve) => {
+        existing.addEventListener('load', () => resolve(Boolean(globalCheck())), { once: true });
+        existing.addEventListener('error', () => resolve(false), { once: true });
+        setTimeout(() => resolve(Boolean(globalCheck())), 5000);
+      });
+    }
+    return new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.dataset.dmvSrc = src;
+      const timer = setTimeout(() => resolve(Boolean(globalCheck())), 6500);
+      s.onload = () => {
+        clearTimeout(timer);
+        resolve(Boolean(globalCheck()));
+      };
+      s.onerror = () => {
+        clearTimeout(timer);
+        resolve(false);
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  function initApp() {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    if (window.__DMV_APP_INITIALIZED__) return;
+    window.__DMV_APP_INITIALIZED__ = true;
+
+    // Helper for optional DOM access
+    const $ = (id) => document.getElementById(id);
+
+    const routing = resolveViewMode(window.location.search);
+    const isTeacher = routing.mode === 'teacher';
+    const isTabletView = routing.variant === 'tablet';
+    document.body.dataset.view = isTabletView ? 'tablet' : routing.mode;
+
+    const teacherView = $('teacher-view');
+    const tabletView = $('tablet-view');
+    const studentView = $('student-view');
+    if (teacherView) teacherView.hidden = !isTeacher || isTabletView;
+    if (tabletView) tabletView.hidden = !isTabletView;
+    if (studentView) studentView.hidden = isTeacher;
+
+    // Conditionally load popover polyfill ONLY when native popover is missing
+    if (typeof HTMLElement !== 'undefined' && !Object.hasOwn(HTMLElement.prototype, 'popover')) {
+      loadExternalScript(
+        'https://unpkg.com/@oddbird/popover-polyfill@0.7.0/dist/popover.min.js',
+        () => Object.hasOwn(HTMLElement.prototype, 'popover')
+      );
+    }
+
+    // Progressive enhancement fallback for dialog[closedby="any"]
+    if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+      document.querySelectorAll('dialog[closedby="any"]').forEach((dlg) => {
+        let downOutside = false;
+        dlg.addEventListener('pointerdown', (e) => {
+          if (!dlg.open) return;
+          const rect = dlg.getBoundingClientRect();
+          downOutside =
+            e.clientX < rect.left ||
+            e.clientX > rect.right ||
+            e.clientY < rect.top ||
+            e.clientY > rect.bottom;
+        });
+        dlg.addEventListener('pointerup', (e) => {
+          if (!dlg.open || !downOutside) return;
+          downOutside = false;
+          const rect = dlg.getBoundingClientRect();
+          const upOutside =
+            e.clientX < rect.left ||
+            e.clientX > rect.right ||
+            e.clientY < rect.top ||
+            e.clientY > rect.bottom;
+          if (upOutside) dlg.close('dismiss');
+        });
+      });
+    }
+
+    // Determine initial room code
+    const isPairedTeacherUrl = Boolean(isTeacher && routing.roomCode);
+    let activeRoomCode = routing.roomCode;
+    if (!activeRoomCode) {
+      activeRoomCode = normalizeRoomCode(safeStorageGet(window.localStorage, STORAGE_KEYS.activeRoom));
+    }
+    if (!activeRoomCode) {
+      activeRoomCode = generateRoomCode();
+    }
+    if (isTeacher) {
+      safeStorageSet(window.localStorage, STORAGE_KEYS.activeRoom, activeRoomCode);
+    }
+
+    // App runtime state
+    const instanceId = `inst-${Math.random().toString(36).slice(2, 10)}`;
+    let soundEnabled = safeStorageGet(window.localStorage, STORAGE_KEYS.sound) !== 'false';
+    let detectedLanIp = null;
+    let lanDetectionFinished = false;
+    let hostState = isTeacher ? loadHostState(activeRoomCode) : null;
+    let studentState = null;
+    let lastServingId = hostState ? hostState.servingId : null;
+    let pendingJoin = null;
+    let joinRetryTimer = null;
+    let wakeLockSentinel = null;
+    let toastTimer = null;
+
+    // Student persistent identity per tab
+    let studentClientId = safeStorageGet(window.sessionStorage, STORAGE_KEYS.studentClient);
+    if (!studentClientId) {
+      studentClientId = `stu-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      safeStorageSet(window.sessionStorage, STORAGE_KEYS.studentClient, studentClientId);
+    }
+    let lastKnownTicketId = safeStorageGet(window.sessionStorage, STORAGE_KEYS.studentTicket) || null;
+
+    // Deduplication store on Teacher
+    const seenReqIds = [];
+    const seenReqSet = new Set();
+    function recordReqId(reqId) {
+      if (!reqId) return false;
+      if (seenReqSet.has(reqId)) return true;
+      seenReqSet.add(reqId);
+      seenReqIds.push(reqId);
+      if (seenReqIds.length > 500) {
+        const old = seenReqIds.shift();
+        seenReqSet.delete(old);
+      }
+      return false;
+    }
+
+    // Live region announcements & optional toast
+    let lastAnnounceText = '';
+    function announce(msg, level) {
+      if (!msg) return;
+      const targetId = level === 'assertive' ? 'sr-assertive' : 'sr-polite';
+      const el = $(targetId);
+      if (el) {
+        const text = msg === lastAnnounceText ? `${msg} ` : msg;
+        lastAnnounceText = msg;
+        el.textContent = '';
+        window.setTimeout(() => {
+          el.textContent = text;
+        }, 20);
+      }
+      if (typeof document.ariaNotify === 'function') {
+        try {
+          document.ariaNotify(msg, { priority: level === 'assertive' ? 'high' : 'normal' });
+        } catch (_) {}
+      }
+    }
+
+    function showToast(msg) {
+      if (!msg) return;
+      if (document.querySelector('dialog[open]')) return;
+      const toast = $('status-toast');
+      const toastText = $('status-toast-text');
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      try {
+        if (typeof toast.showPopover === 'function') {
+          toast.showPopover();
+        } else {
+          toast.classList.add(':popover-open');
+        }
+      } catch (_) {}
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => hideToast(), 3200);
+    }
+
+    function hideToast() {
+      const toast = $('status-toast');
+      if (!toast) return;
+      try {
+        if (typeof toast.hidePopover === 'function') {
+          toast.hidePopover();
+        } else {
+          toast.classList.remove(':popover-open');
+        }
+      } catch (_) {}
+    }
+
+    const btnToastClose = $('btn-toast-close');
+    if (btnToastClose) {
+      btnToastClose.addEventListener('click', () => hideToast());
+    }
+
+    function loadHostState(roomCode) {
+      const savedTeacherName = sanitizeName(
+        safeStorageGet(window.localStorage, STORAGE_KEYS.teacherName) || ''
+      );
+      const key = STORAGE_KEYS.hostPrefix + roomCode;
+      const raw = safeStorageGet(window.localStorage, key);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && Array.isArray(parsed.queue)) {
+            parsed.roomCode = roomCode;
+            parsed.teacherName = sanitizeName(parsed.teacherName || savedTeacherName || '');
+            parsed.completed = Array.isArray(parsed.completed) ? parsed.completed : [];
+            parsed.servingId = reconcileServing(parsed.queue, parsed.servingId);
+            return parsed;
+          }
+        } catch (_) {}
+      }
+      const fresh = createInitialState(roomCode, savedTeacherName);
+      saveHostState(fresh);
+      return fresh;
+    }
+
+    function saveHostState(state) {
+      safeStorageSet(
+        window.localStorage,
+        STORAGE_KEYS.hostPrefix + state.roomCode,
+        JSON.stringify(state)
+      );
+    }
+
+    // ========================================================================
+    // 3-LAYER TRANSPORT MANAGER
+    // ========================================================================
+
+    const transport = {
+      roomCode: activeRoomCode,
+      roomHash: computeRoomHash(activeRoomCode),
+      bc: null,
+      peer: null,
+      peerConns: new Map(),
+      peerHostConn: null,
+      studentConn: null,
+      mqttClient: null,
+      mqttBrokerIdx: 0,
+      peerConnected: false,
+      mqttConnected: false,
+      localPeerSeen: false,
+      remoteAttemptFinished: false,
+      reconnectTimer: null,
+      initialGraceTimer: null,
+      initialBroadcastTimer: null,
+      closed: false
+    };
+
+    const MQTT_BROKERS = [
+      'wss://broker.emqx.io:8884/mqtt',
+      'wss://broker.hivemq.com:8884/mqtt'
+    ];
+
+    function updateSyncBadge() {
+      const badge = isTabletView
+        ? $('tablet-sync-badge')
+        : isTeacher
+        ? $('teacher-sync-badge')
+        : $('student-sync-badge');
+      const textEl = isTabletView
+        ? $('tablet-sync-text')
+        : isTeacher
+        ? $('teacher-sync-text')
+        : $('student-sync-text');
+      if (!badge || !textEl) return;
+
+      let status = 'reconnecting';
+      let label = isTeacher ? 'Connecting' : 'Reconnecting';
+
+      if (transport.peerConnected || transport.mqttConnected) {
+        status = 'live';
+        label = 'Live';
+      } else if (transport.localPeerSeen) {
+        status = 'live';
+        label = 'Live (Local)';
+      } else if (
+        window.location.protocol === 'file:' ||
+        navigator.onLine === false ||
+        transport.remoteAttemptFinished
+      ) {
+        status = 'local';
+        label = navigator.onLine === false ? 'Offline / Local' : 'Local only';
+      }
+
+      badge.dataset.status = status;
+      textEl.textContent = label;
+    }
+
+    function makeReqId() {
+      return `${instanceId}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    let packetSeq = 0;
+
+    function sendPacket(packet) {
+      packetSeq += 1;
+      const msg = {
+        ...packet,
+        roomCode: transport.roomCode,
+        roomHash: transport.roomHash,
+        senderId: instanceId,
+        seq: packetSeq,
+        ts: Date.now()
+      };
+
+      // Layer A: BroadcastChannel + localStorage pulse
+      if (transport.bc) {
+        try {
+          transport.bc.postMessage(msg);
+        } catch (_) {}
+      }
+      if (!isTeacher || msg.type !== 'STATE') {
+        try {
+          const pulseKey = `dmv_q_pulse_${transport.roomHash}`;
+          window.localStorage.setItem(pulseKey, JSON.stringify(msg));
+        } catch (_) {}
+      }
+
+      // Layer B: PeerJS WebRTC
+      if (isTeacher) {
+        for (const [cid, conn] of transport.peerConns.entries()) {
+          if (conn && conn.open) {
+            try {
+              conn.send(msg);
+            } catch (_) {
+              transport.peerConns.delete(cid);
+            }
+          }
+        }
+        if (transport.peerHostConn && transport.peerHostConn.open) {
+          try {
+            transport.peerHostConn.send(msg);
+          } catch (_) {}
+        }
+      } else if (transport.studentConn && transport.studentConn.open) {
+        try {
+          transport.studentConn.send(msg);
+        } catch (_) {}
+      }
+
+      // Layer C: MQTT over WSS
+      if (transport.mqttClient && transport.mqttConnected) {
+        try {
+          if (isTeacher && msg.type === 'STATE') {
+            transport.mqttClient.publish(
+              `dmv-q-v1/${transport.roomHash}/state`,
+              JSON.stringify(msg),
+              { qos: 1, retain: true }
+            );
+          } else if (!isTeacher) {
+            transport.mqttClient.publish(
+              `dmv-q-v1/${transport.roomHash}/cmd`,
+              JSON.stringify(msg),
+              { qos: 1, retain: false }
+            );
+          }
+        } catch (_) {}
+      }
+    }
+
+    function broadcastHostState() {
+      if (!isTeacher || !hostState) return;
+      saveHostState(hostState);
+      sendPacket({ type: 'STATE', state: hostState });
+    }
+
+    function adoptRemoteHostState(incomingState, options) {
+      if (!isTeacher || !hostState) return false;
+      if (!shouldAcceptRemoteHostState(hostState, incomingState)) return false;
+      if (transport.initialBroadcastTimer) {
+        clearTimeout(transport.initialBroadcastTimer);
+        transport.initialBroadcastTimer = null;
+      }
+      hostState = incomingState;
+      lastServingId = incomingState.servingId;
+      saveHostState(hostState);
+      renderTeacherView();
+      if (options && options.relayToStudents) {
+        broadcastHostState();
+      }
+      return true;
+    }
+
+    function handleIncomingPacket(msg, source) {
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.senderId === instanceId) return;
+      if (msg.roomHash && msg.roomHash !== transport.roomHash) return;
+
+      if (source === 'local') {
+        transport.localPeerSeen = true;
+        updateSyncBadge();
+      }
+
+      if (isTeacher) {
+        if (msg.type === 'STATE' && msg.state) {
+          adoptRemoteHostState(msg.state, { relayToStudents: source === 'peer' });
+          return;
+        }
+        if (msg.type === 'PING' || msg.type === 'REQUEST_STATE') {
+          if (!(transport.peerHostConn && transport.peerHostConn.open)) {
+            broadcastHostState();
+          }
+          return;
+        }
+        // If actively paired to primary PeerJS host, let primary host handle student JOIN/LEAVE
+        // unless this packet arrived directly over local BroadcastChannel/storage
+        if (source === 'mqtt' && transport.peerHostConn && transport.peerHostConn.open) {
+          return;
+        }
+        if (msg.type === 'JOIN') {
+          if (msg.reqId && recordReqId(msg.reqId)) {
+            broadcastHostState();
+            return;
+          }
+          const result = joinQueue(hostState, {
+            name: msg.name,
+            clientId: msg.clientId,
+            manual: false
+          });
+          if (result.changed) {
+            commitHostState(result.state, {
+              announceText: `Ticket #${formatTicketNumber(result.ticket.number)} pulled by ${result.ticket.name}`,
+              sound: false
+            });
+          } else {
+            broadcastHostState();
+          }
+          return;
+        }
+        if (msg.type === 'LEAVE') {
+          if (msg.reqId && recordReqId(msg.reqId)) {
+            broadcastHostState();
+            return;
+          }
+          const result = leaveQueue(hostState, {
+            clientId: msg.clientId,
+            ticketId: msg.ticketId
+          });
+          if (result.changed) {
+            commitHostState(result.state, {
+              announceText: `Ticket #${formatTicketNumber(result.record.number)} left the line`,
+              sound: false
+            });
+          }
+        }
+      } else {
+        // Student role
+        if (msg.type === 'STATE' && msg.state) {
+          applyStudentRemoteState(msg.state);
+        }
+      }
+    }
+
+    function cleanupTransport() {
+      if (transport.reconnectTimer) {
+        clearTimeout(transport.reconnectTimer);
+        transport.reconnectTimer = null;
+      }
+      if (transport.initialGraceTimer) {
+        clearTimeout(transport.initialGraceTimer);
+        transport.initialGraceTimer = null;
+      }
+      if (transport.initialBroadcastTimer) {
+        clearTimeout(transport.initialBroadcastTimer);
+        transport.initialBroadcastTimer = null;
+      }
+      if (transport.bc) {
+        try { transport.bc.close(); } catch (_) {}
+        transport.bc = null;
+      }
+      if (transport.studentConn) {
+        try { transport.studentConn.close(); } catch (_) {}
+        transport.studentConn = null;
+      }
+      if (transport.peerHostConn) {
+        try { transport.peerHostConn.close(); } catch (_) {}
+        transport.peerHostConn = null;
+      }
+      for (const conn of transport.peerConns.values()) {
+        try { conn.close(); } catch (_) {}
+      }
+      transport.peerConns.clear();
+      if (transport.peer) {
+        try { transport.peer.destroy(); } catch (_) {}
+        transport.peer = null;
+      }
+      if (transport.mqttClient) {
+        try { transport.mqttClient.end(true); } catch (_) {}
+        transport.mqttClient = null;
+      }
+      transport.peerConnected = false;
+      transport.mqttConnected = false;
+      transport.localPeerSeen = false;
+      transport.remoteAttemptFinished = false;
+    }
+
+    function setupLayerA() {
+      if (typeof BroadcastChannel !== 'undefined') {
+        try {
+          const bc = new BroadcastChannel(`dmv-q-bc-${transport.roomHash}`);
+          bc.onmessage = (e) => handleIncomingPacket(e.data, 'local');
+          transport.bc = bc;
+        } catch (_) {}
+      }
+    }
+
+    async function setupLayerB() {
+      if (navigator.onLine === false) {
+        transport.remoteAttemptFinished = true;
+        updateSyncBadge();
+        return;
+      }
+      const loaded = await loadExternalScript(
+        'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
+        () => typeof window.Peer === 'function'
+      );
+      if (transport.closed || !loaded || typeof window.Peer !== 'function') {
+        transport.remoteAttemptFinished = true;
+        updateSyncBadge();
+        return;
+      }
+
+      const hostPeerId = `dmv-q-v1-${transport.roomHash}`;
+      try {
+        const peer = isTeacher ? new window.Peer(hostPeerId) : new window.Peer();
+        transport.peer = peer;
+
+        peer.on('open', () => {
+          if (transport.closed) return;
+          if (isTeacher) {
+            transport.peerConnected = true;
+            updateSyncBadge();
+          } else {
+            connectStudentPeer(hostPeerId);
+          }
+        });
+
+        if (isTeacher) {
+          peer.on('connection', (conn) => {
+            transport.peerConns.set(conn.peer, conn);
+            conn.on('open', () => {
+              transport.peerConnected = true;
+              updateSyncBadge();
+              try {
+                conn.send({
+                  type: 'STATE',
+                  roomCode: transport.roomCode,
+                  roomHash: transport.roomHash,
+                  senderId: instanceId,
+                  state: hostState,
+                  ts: Date.now()
+                });
+              } catch (_) {}
+            });
+            conn.on('data', (data) => handleIncomingPacket(data, 'peer'));
+            conn.on('close', () => transport.peerConns.delete(conn.peer));
+            conn.on('error', () => transport.peerConns.delete(conn.peer));
+          });
+        }
+
+        peer.on('error', (err) => {
+          if (
+            isTeacher &&
+            err &&
+            err.type === 'unavailable-id' &&
+            !transport.closed &&
+            !transport.peerHostConn
+          ) {
+            try { peer.destroy(); } catch (_) {}
+            transport.peer = null;
+            connectPairedTeacherPeer(hostPeerId);
+            return;
+          }
+          transport.peerConnected = false;
+          transport.remoteAttemptFinished = true;
+          updateSyncBadge();
+        });
+        peer.on('disconnected', () => {
+          transport.peerConnected = false;
+          updateSyncBadge();
+        });
+      } catch (_) {
+        transport.remoteAttemptFinished = true;
+        updateSyncBadge();
+      }
+    }
+
+    function connectPairedTeacherPeer(hostPeerId) {
+      if (transport.closed || typeof window.Peer !== 'function') return;
+      try {
+        const pairedPeer = new window.Peer();
+        transport.peer = pairedPeer;
+        pairedPeer.on('open', () => {
+          if (transport.closed) return;
+          const conn = pairedPeer.connect(hostPeerId, { reliable: true });
+          transport.peerHostConn = conn;
+          conn.on('open', () => {
+            transport.peerConnected = true;
+            updateSyncBadge();
+            sendPacket({ type: 'PING' });
+          });
+          conn.on('data', (data) => handleIncomingPacket(data, 'peer'));
+          conn.on('close', () => {
+            transport.peerHostConn = null;
+            transport.peerConnected = false;
+            updateSyncBadge();
+          });
+          conn.on('error', () => {
+            transport.peerHostConn = null;
+            transport.peerConnected = false;
+            updateSyncBadge();
+          });
+        });
+        pairedPeer.on('error', () => {
+          transport.peerConnected = false;
+          transport.remoteAttemptFinished = true;
+          updateSyncBadge();
+        });
+        pairedPeer.on('disconnected', () => {
+          transport.peerConnected = false;
+          updateSyncBadge();
+        });
+      } catch (_) {
+        transport.remoteAttemptFinished = true;
+        updateSyncBadge();
+      }
+    }
+
+    function connectStudentPeer(hostPeerId) {
+      if (!transport.peer || transport.closed) return;
+      try {
+        const conn = transport.peer.connect(hostPeerId, { reliable: true });
+        transport.studentConn = conn;
+        conn.on('open', () => {
+          transport.peerConnected = true;
+          updateSyncBadge();
+          sendPacket({ type: 'PING' });
+          if (pendingJoin) {
+            sendPacket({
+              type: 'JOIN',
+              reqId: pendingJoin.reqId,
+              clientId: pendingJoin.clientId,
+              name: pendingJoin.name
+            });
+          }
+        });
+        conn.on('data', (data) => handleIncomingPacket(data, 'peer'));
+        conn.on('close', () => {
+          transport.peerConnected = false;
+          updateSyncBadge();
+        });
+        conn.on('error', () => {
+          transport.peerConnected = false;
+          updateSyncBadge();
+        });
+      } catch (_) {}
+    }
+
+    async function setupLayerC() {
+      if (navigator.onLine === false) {
+        transport.remoteAttemptFinished = true;
+        updateSyncBadge();
+        return;
+      }
+      const loaded = await loadExternalScript(
+        'https://unpkg.com/mqtt@5.10.3/dist/mqtt.min.js',
+        () => Boolean(window.mqtt && typeof window.mqtt.connect === 'function')
+      );
+      if (transport.closed || !loaded || !window.mqtt) {
+        transport.remoteAttemptFinished = true;
+        updateSyncBadge();
+        return;
+      }
+      connectMqttBroker(transport.mqttBrokerIdx);
+    }
+
+    function connectMqttBroker(idx) {
+      if (transport.closed || !window.mqtt) return;
+      if (transport.mqttClient) {
+        try { transport.mqttClient.end(true); } catch (_) {}
+        transport.mqttClient = null;
+      }
+
+      const brokerUrl = MQTT_BROKERS[idx % MQTT_BROKERS.length];
+      let settled = false;
+      let failTimer = setTimeout(() => {
+        if (!settled && !transport.mqttConnected) {
+          settled = true;
+          try { client.end(true); } catch (_) {}
+          if (idx + 1 < MQTT_BROKERS.length) {
+            transport.mqttBrokerIdx = idx + 1;
+            connectMqttBroker(transport.mqttBrokerIdx);
+          } else {
+            transport.remoteAttemptFinished = true;
+            updateSyncBadge();
+          }
+        }
+      }, 6500);
+
+      let client;
+      try {
+        client = window.mqtt.connect(brokerUrl, {
+          clientId: `dmv-${instanceId}-${Math.random().toString(36).slice(2, 6)}`,
+          clean: true,
+          reconnectPeriod: 4000,
+          connectTimeout: 6000
+        });
+        transport.mqttClient = client;
+      } catch (_) {
+        clearTimeout(failTimer);
+        transport.remoteAttemptFinished = true;
+        updateSyncBadge();
+        return;
+      }
+
+      const stateTopic = `dmv-q-v1/${transport.roomHash}/state`;
+      const cmdTopic = `dmv-q-v1/${transport.roomHash}/cmd`;
+
+      client.on('connect', () => {
+        settled = true;
+        clearTimeout(failTimer);
+        transport.mqttConnected = true;
+        updateSyncBadge();
+        if (isTeacher) {
+          client.subscribe([cmdTopic, stateTopic], { qos: 1 });
+          const isFreshPaired =
+            isPairedTeacherUrl &&
+            hostState &&
+            hostState.version === 1 &&
+            hostState.queue.length === 0 &&
+            hostState.completed.length === 0;
+          if (isFreshPaired) {
+            if (transport.initialBroadcastTimer) clearTimeout(transport.initialBroadcastTimer);
+            transport.initialBroadcastTimer = setTimeout(() => {
+              transport.initialBroadcastTimer = null;
+              broadcastHostState();
+            }, 900);
+          } else {
+            broadcastHostState();
+          }
+        } else {
+          client.subscribe(stateTopic, { qos: 1 });
+          sendPacket({ type: 'PING' });
+          if (pendingJoin) {
+            sendPacket({
+              type: 'JOIN',
+              reqId: pendingJoin.reqId,
+              clientId: pendingJoin.clientId,
+              name: pendingJoin.name
+            });
+          }
+        }
+      });
+
+      client.on('message', (_topic, payload) => {
+        try {
+          const parsed = JSON.parse(payload.toString());
+          handleIncomingPacket(parsed, 'mqtt');
+        } catch (_) {}
+      });
+
+      client.on('offline', () => {
+        transport.mqttConnected = false;
+        updateSyncBadge();
+      });
+
+      client.on('error', () => {
+        transport.mqttConnected = false;
+        if (!settled) {
+          settled = true;
+          clearTimeout(failTimer);
+          try { client.end(true); } catch (_) {}
+          if (idx + 1 < MQTT_BROKERS.length) {
+            transport.mqttBrokerIdx = idx + 1;
+            connectMqttBroker(transport.mqttBrokerIdx);
+          } else {
+            transport.remoteAttemptFinished = true;
+            updateSyncBadge();
+          }
+        }
+      });
+    }
+
+    function startTransportForRoom(roomCode) {
+      cleanupTransport();
+      transport.closed = false;
+      transport.roomCode = roomCode;
+      transport.roomHash = computeRoomHash(roomCode);
+      transport.mqttBrokerIdx = 0;
+
+      updateSyncBadge();
+      setupLayerA();
+      setupLayerB();
+      setupLayerC();
+
+      // If neither remote layer connects within 6.5s, settle status cleanly
+      transport.initialGraceTimer = setTimeout(() => {
+        if (!transport.peerConnected && !transport.mqttConnected) {
+          transport.remoteAttemptFinished = true;
+          updateSyncBadge();
+        }
+      }, 6500);
+
+      if (!isTeacher) {
+        // Immediately check localStorage in case teacher tab is open in same browser
+        const localRaw = safeStorageGet(window.localStorage, STORAGE_KEYS.hostPrefix + roomCode);
+        if (localRaw) {
+          try {
+            const parsed = JSON.parse(localRaw);
+            if (parsed && parsed.roomCode === roomCode) {
+              transport.localPeerSeen = true;
+              applyStudentRemoteState(parsed);
+            }
+          } catch (_) {}
+        }
+        sendPacket({ type: 'PING' });
+      } else {
+        const isFreshPaired =
+          isPairedTeacherUrl &&
+          hostState &&
+          hostState.version === 1 &&
+          hostState.queue.length === 0 &&
+          hostState.completed.length === 0;
+        if (!isFreshPaired) {
+          broadcastHostState();
+        }
+      }
+    }
+
+    // Window storage listener (Layer A cross-tab sync even on file://)
+    window.addEventListener('storage', (e) => {
+      if (!e.key || !e.newValue) return;
+      if (e.key === `dmv_q_pulse_${transport.roomHash}`) {
+        try {
+          handleIncomingPacket(JSON.parse(e.newValue), 'local');
+        } catch (_) {}
+      } else if (e.key === STORAGE_KEYS.hostPrefix + transport.roomCode) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          transport.localPeerSeen = true;
+          updateSyncBadge();
+          if (isTeacher) {
+            adoptRemoteHostState(parsed);
+          } else {
+            applyStudentRemoteState(parsed);
+          }
+        } catch (_) {}
+      }
+    });
+
+    // ========================================================================
+    // 5. VALIDATION HELPERS
+    // ========================================================================
+
+    function setFieldError(input, message) {
+      if (!input) return;
+      const errId = input.getAttribute('aria-describedby');
+      const errEl = errId ? $(errId) : null;
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+        if (typeof input.setCustomValidity === 'function') {
+          input.setCustomValidity(message);
+        }
+        if (errEl) errEl.textContent = message;
+      } else {
+        input.removeAttribute('aria-invalid');
+        if (typeof input.setCustomValidity === 'function') {
+          input.setCustomValidity('');
+        }
+        if (errEl) errEl.textContent = '';
+      }
+    }
+
+    function wireFormValidation(input, validateFn) {
+      if (!input) return;
+      let dirty = false;
+      input.addEventListener('input', () => {
+        dirty = true;
+        setFieldError(input, '');
+      });
+      input.addEventListener('blur', () => {
+        if (!dirty && !input.value) return;
+        const err = validateFn(input.value);
+        setFieldError(input, err || '');
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) {
+          e.preventDefault();
+        }
+      });
+      if (input.form) {
+        input.form.addEventListener('reset', () => {
+          dirty = false;
+          setFieldError(input, '');
+        });
+      }
+    }
+
+    function briefDisableButton(btn, ms) {
+      if (!btn) return;
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.disabled = false;
+      }, ms || 350);
+    }
+
+    // ========================================================================
+    // 6. TEACHER VIEW RENDERING & INTERACTIONS
+    // ========================================================================
+
+    function syncSetupIpBanner() {
+      const statusEl = $('setup-ip-status');
+      const fieldEl = $('setup-ip-field');
+      if (!statusEl && !fieldEl) return;
+
+      const isFile = window.location.protocol === 'file:';
+      const isLoop = isLoopbackHost(window.location.hostname);
+      const customUrl = safeStorageGet(window.localStorage, STORAGE_KEYS.customUrl) || '';
+
+      if (detectedLanIp) {
+        if (statusEl) {
+          statusEl.hidden = false;
+          statusEl.textContent = isFile
+            ? `Detected device IP: ${detectedLanIp} (local file mode — add your hosted URL or local server port if needed)`
+            : `Detected device IP: ${detectedLanIp} — QR codes will use this IP automatically.`;
+        }
+        if (fieldEl) fieldEl.hidden = !isFile;
+      } else if (isFile || isLoop) {
+        if (statusEl) statusEl.hidden = true;
+        if (fieldEl) fieldEl.hidden = false;
+        const ipInput = $('input-setup-ip');
+        if (ipInput && customUrl && !ipInput.value) {
+          ipInput.value = customUrl;
+        }
+      } else {
+        if (statusEl) {
+          statusEl.hidden = false;
+          statusEl.textContent = `QR codes will use ${window.location.host}`;
+        }
+        if (fieldEl) fieldEl.hidden = true;
+      }
+    }
+
+    async function probeWebRtcLanIp() {
+      const RTC = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
+      if (typeof RTC !== 'function') return null;
+      return new Promise((resolve) => {
+        let settled = false;
+        let pc = null;
+        const finish = (ip) => {
+          if (settled) return;
+          settled = true;
+          try { if (pc) pc.close(); } catch (_) {}
+          resolve(ip || null);
+        };
+        const timer = window.setTimeout(() => finish(null), 1200);
+        try {
+          pc = new RTC({ iceServers: [] });
+          if (typeof pc.createDataChannel === 'function') {
+            pc.createDataChannel('dmv-ip');
+          }
+          pc.onicecandidate = (ev) => {
+            if (!ev || !ev.candidate || !ev.candidate.candidate) {
+              if (ev && !ev.candidate) {
+                clearTimeout(timer);
+                finish(null);
+              }
+              return;
+            }
+            const found = extractPrivateIpv4(ev.candidate.candidate);
+            if (found) {
+              clearTimeout(timer);
+              finish(found);
+            }
+          };
+          pc.createOffer()
+            .then((offer) => pc.setLocalDescription(offer))
+            .catch(() => {
+              clearTimeout(timer);
+              finish(null);
+            });
+        } catch (_) {
+          clearTimeout(timer);
+          finish(null);
+        }
+      });
+    }
+
+    async function detectDeviceLanIp() {
+      const isFile = window.location.protocol === 'file:';
+      const isLoop = isLoopbackHost(window.location.hostname);
+      if (!isFile && !isLoop) {
+        lanDetectionFinished = true;
+        syncSetupIpBanner();
+        return null;
+      }
+
+      // Step A: Local server LAN endpoint (when served via HTTP/HTTPS on loopback)
+      if (!isFile && typeof window.fetch === 'function') {
+        try {
+          const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+          const tId = ctrl ? window.setTimeout(() => ctrl.abort(), 700) : null;
+          const res = await window.fetch('/__lan-ip', {
+            cache: 'no-store',
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (tId) clearTimeout(tId);
+          if (res && res.ok) {
+            const data = await res.json();
+            if (data && isPrivateLanIpv4(data.ip)) {
+              detectedLanIp = data.ip.trim();
+              lanDetectionFinished = true;
+              syncSetupIpBanner();
+              syncPosterAndPrint();
+              return detectedLanIp;
+            }
+          }
+        } catch (_) {}
+      }
+
+      // Step B: Silent WebRTC ICE candidate probe
+      const rtcIp = await probeWebRtcLanIp();
+      if (rtcIp && isPrivateLanIpv4(rtcIp)) {
+        detectedLanIp = rtcIp;
+      }
+      lanDetectionFinished = true;
+      syncSetupIpBanner();
+      syncPosterAndPrint();
+      return detectedLanIp;
+    }
+
+    function syncPosterAndPrint() {
+      const code = activeRoomCode;
+      const teacherTitle = hostState ? sanitizeName(hostState.teacherName || '') : '';
+      const customUrl = safeStorageGet(window.localStorage, STORAGE_KEYS.customUrl) || '';
+      const joinUrl = getStudentJoinUrl(code, window.location.href, customUrl, detectedLanIp);
+      const svgMarkup = renderQRSvg(joinUrl, `QR code to join queue ${code}`);
+
+      const host = window.location.hostname;
+      const isFile = window.location.protocol === 'file:';
+      const isLoop = isLoopbackHost(host);
+      const hasResolvedAddress = Boolean(customUrl.trim()) || (!isFile && (!isLoop || Boolean(detectedLanIp)));
+
+      const detectedBadge = $('poster-detected-ip');
+      if (detectedBadge) {
+        if (!customUrl.trim() && isLoop && detectedLanIp) {
+          detectedBadge.hidden = false;
+          detectedBadge.textContent = `Using detected device IP: ${detectedLanIp}`;
+        } else {
+          detectedBadge.hidden = true;
+        }
+      }
+
+      const fileWarn = $('poster-file-warning');
+      if (fileWarn) fileWarn.hidden = hasResolvedAddress && !customUrl.trim();
+
+      const customInput = $('input-custom-url');
+      if (customInput && document.activeElement !== customInput) {
+        customInput.value = customUrl;
+      }
+
+      const previewTeacher = $('poster-preview-teacher');
+      if (previewTeacher) {
+        previewTeacher.hidden = !teacherTitle;
+        previewTeacher.textContent = teacherTitle;
+      }
+
+      const previewQr = $('poster-preview-qr');
+      if (previewQr) previewQr.innerHTML = svgMarkup;
+      const previewCode = $('poster-preview-code');
+      if (previewCode) previewCode.textContent = code;
+      const previewUrl = $('poster-preview-url');
+      if (previewUrl) previewUrl.textContent = joinUrl;
+
+      const printTeacher = $('print-teacher-name');
+      if (printTeacher) {
+        printTeacher.hidden = !teacherTitle;
+        printTeacher.textContent = teacherTitle;
+      }
+
+      const printQrSlot = $('print-qr-slot');
+      if (printQrSlot) printQrSlot.innerHTML = svgMarkup;
+      const printCode = $('print-room-code');
+      if (printCode) printCode.textContent = code;
+      const printUrl = $('print-url-text');
+      if (printUrl) printUrl.textContent = joinUrl;
+
+      syncTabletQrDialog();
+    }
+
+    function syncTabletQrDialog() {
+      const code = activeRoomCode;
+      const customUrl = safeStorageGet(window.localStorage, STORAGE_KEYS.customUrl) || '';
+      const teacherUrl = getTeacherJoinUrl(code, window.location.href, customUrl, detectedLanIp);
+      const svgMarkup = renderQRSvg(teacherUrl, `QR code to open Teacher Desk for ${code}`);
+
+      const isFile = window.location.protocol === 'file:';
+      const isLoop = isLoopbackHost(window.location.hostname);
+      const hasResolvedAddress = Boolean(customUrl.trim()) || (!isFile && (!isLoop || Boolean(detectedLanIp)));
+
+      const detectedBadge = $('tablet-detected-ip');
+      if (detectedBadge) {
+        if (!customUrl.trim() && isLoop && detectedLanIp) {
+          detectedBadge.hidden = false;
+          detectedBadge.textContent = `Using detected device IP: ${detectedLanIp}`;
+        } else {
+          detectedBadge.hidden = true;
+        }
+      }
+
+      const fileWarn = $('tablet-file-warning');
+      if (fileWarn) fileWarn.hidden = hasResolvedAddress;
+
+      const previewQr = $('tablet-preview-qr');
+      if (previewQr) previewQr.innerHTML = svgMarkup;
+      const previewCode = $('tablet-preview-code');
+      if (previewCode) previewCode.textContent = code;
+      const previewUrl = $('tablet-preview-url');
+      if (previewUrl) previewUrl.textContent = teacherUrl;
+      const linkTestTablet = $('link-test-tablet');
+      if (linkTestTablet) linkTestTablet.href = `?room=${encodeURIComponent(code)}&tablet=1`;
+    }
+
+    function commitHostState(nextState, options) {
+      const opts = options || {};
+      const prevServing = hostState ? hostState.servingId : null;
+      if (transport.initialBroadcastTimer) {
+        clearTimeout(transport.initialBroadcastTimer);
+        transport.initialBroadcastTimer = null;
+      }
+      hostState = nextState;
+      renderTeacherView();
+      broadcastHostState();
+
+      if (opts.sound && soundEnabled && nextState.servingId && nextState.servingId !== prevServing) {
+        playBrassBell({ gentle: false });
+      }
+      if (opts.announceText) {
+        announce(opts.announceText, opts.priority || 'polite');
+      }
+    }
+
+    function renderTeacherView() {
+      if (!isTeacher || !hostState) return;
+
+      const deskTitle = $('teacher-desk-title');
+      if (deskTitle) {
+        deskTitle.textContent = hostState.teacherName || 'Classroom Ticket Desk';
+      }
+
+      const roomLabel = $('teacher-room-code-label');
+      if (roomLabel) roomLabel.textContent = hostState.roomCode;
+
+      const btnPause = $('btn-pause');
+      if (btnPause) {
+        btnPause.setAttribute('aria-pressed', String(Boolean(hostState.paused)));
+        const pauseLabel = btnPause.querySelector('.btn-label');
+        if (pauseLabel) {
+          pauseLabel.textContent = hostState.paused ? 'Resume Line' : 'Pause Line';
+        } else {
+          btnPause.textContent = hostState.paused ? 'Resume Line' : 'Pause Line';
+        }
+      }
+
+      const pausedBanner = $('paused-banner');
+      if (pausedBanner) pausedBanner.hidden = !hostState.paused;
+
+      const btnSound = $('btn-sound');
+      if (btnSound) {
+        btnSound.setAttribute('aria-pressed', String(soundEnabled));
+        const soundLabel = btnSound.querySelector('.btn-label');
+        if (soundLabel) {
+          soundLabel.textContent = soundEnabled ? 'Bell: On' : 'Bell: Off';
+        } else {
+          btnSound.textContent = soundEnabled ? 'Bell: On' : 'Bell: Off';
+        }
+      }
+
+      const servingTicket = hostState.queue.find((t) => t.id === hostState.servingId) || null;
+      const ledNum = $('led-number');
+      const ledName = $('led-name');
+      if (ledNum) ledNum.textContent = servingTicket ? formatTicketNumber(servingTicket.number) : '--';
+      if (ledName) ledName.textContent = servingTicket ? servingTicket.name : 'Line clear';
+
+      const waitingCount = hostState.queue.filter((t) => t.status === 'waiting').length;
+      const doneCount = hostState.completed.filter((c) => c.status === 'done').length;
+
+      const statWaiting = $('stat-waiting');
+      if (statWaiting) statWaiting.textContent = String(waitingCount);
+      const statDone = $('stat-done');
+      if (statDone) statDone.textContent = String(doneCount);
+
+      const btnNextDone = $('btn-next-done');
+      if (btnNextDone) {
+        btnNextDone.disabled = hostState.queue.length === 0;
+        const nextText =
+          servingTicket && waitingCount > 0
+            ? `Done with #${formatTicketNumber(servingTicket.number)} — Call Next`
+            : servingTicket
+            ? `Mark #${formatTicketNumber(servingTicket.number)} Done`
+            : 'Next / Done';
+        const nextLabel = btnNextDone.querySelector('span');
+        if (nextLabel) {
+          nextLabel.textContent = nextText;
+        } else {
+          btnNextDone.textContent = nextText;
+        }
+      }
+
+      // Queue list
+      const queueEmpty = $('queue-empty');
+      const queueList = $('queue-list');
+      if (queueEmpty) queueEmpty.hidden = hostState.queue.length > 0;
+      if (queueList) {
+        queueList.textContent = '';
+        const now = Date.now();
+        for (const ticket of hostState.queue) {
+          const numStr = formatTicketNumber(ticket.number);
+          const li = document.createElement('li');
+          li.className = 'queue-item';
+          li.dataset.ticketId = ticket.id;
+          li.dataset.status = ticket.status;
+
+          const stamp = document.createElement('span');
+          stamp.className = 'ticket-stamp';
+          stamp.textContent = `#${numStr}`;
+
+          const info = document.createElement('div');
+          info.className = 'queue-item-info';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'queue-item-name';
+          nameEl.textContent = ticket.name;
+
+          const metaEl = document.createElement('span');
+          metaEl.className = 'queue-item-meta';
+          metaEl.textContent =
+            ticket.status === 'serving'
+              ? `Now serving · ${formatRelativeTime(ticket.joinedAt, now)}`
+              : formatRelativeTime(ticket.joinedAt, now);
+
+          info.appendChild(nameEl);
+          info.appendChild(metaEl);
+
+          const actions = document.createElement('div');
+          actions.className = 'queue-item-actions';
+
+          const btnDone = document.createElement('button');
+          btnDone.type = 'button';
+          btnDone.className = 'btn-queue-action btn-done';
+          btnDone.dataset.action = 'done';
+          btnDone.textContent = 'Done';
+          btnDone.setAttribute('aria-label', `Mark ticket #${numStr} ${ticket.name} as done`);
+
+          const btnCall = document.createElement('button');
+          btnCall.type = 'button';
+          btnCall.className = 'btn-queue-action btn-call';
+          btnCall.dataset.action = 'call';
+          btnCall.textContent = 'Call';
+          btnCall.disabled = ticket.status === 'serving';
+          btnCall.setAttribute('aria-label', `Call ticket #${numStr} ${ticket.name} now`);
+
+          const btnRemove = document.createElement('button');
+          btnRemove.type = 'button';
+          btnRemove.className = 'btn-queue-action btn-remove';
+          btnRemove.dataset.action = 'remove';
+          btnRemove.textContent = 'Remove';
+          btnRemove.setAttribute('aria-label', `Remove ticket #${numStr} ${ticket.name}`);
+
+          actions.appendChild(btnDone);
+          actions.appendChild(btnCall);
+          actions.appendChild(btnRemove);
+
+          li.appendChild(stamp);
+          li.appendChild(info);
+          li.appendChild(actions);
+          queueList.appendChild(li);
+        }
+      }
+
+      // Completed list
+      const completedCountLabel = $('completed-count-label');
+      if (completedCountLabel) completedCountLabel.textContent = String(hostState.completed.length);
+
+      const completedList = $('completed-list');
+      if (completedList) {
+        completedList.textContent = '';
+        const now = Date.now();
+        for (const item of hostState.completed) {
+          const li = document.createElement('li');
+          li.className = 'completed-item';
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'completed-num';
+          numSpan.textContent = `#${formatTicketNumber(item.number)}`;
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'completed-name';
+          nameSpan.textContent = item.name;
+
+          const statusSpan = document.createElement('span');
+          statusSpan.className = 'completed-status';
+          statusSpan.dataset.status = item.status;
+          statusSpan.textContent = `${item.status} · ${formatRelativeTime(item.completedAt, now)}`;
+
+          li.appendChild(numSpan);
+          li.appendChild(nameSpan);
+          li.appendChild(statusSpan);
+          completedList.appendChild(li);
+        }
+      }
+
+      // Document title
+      if (servingTicket) {
+        document.title = `Now Serving #${formatTicketNumber(servingTicket.number)} | Teacher Queue Desk`;
+      } else if (hostState.paused) {
+        document.title = `Line Paused | Teacher Queue Desk`;
+      } else {
+        document.title = `Teacher Queue Desk | ${hostState.roomCode}`;
+      }
+
+      renderTabletView(servingTicket, waitingCount, doneCount);
+      syncPosterAndPrint();
+    }
+
+    function renderTabletView(servingTicket, waitingCount, doneCount) {
+      if (!isTabletView || !hostState) return;
+
+      const tabletTitle = $('tablet-view-title');
+      if (tabletTitle) {
+        tabletTitle.textContent = hostState.teacherName || 'Teacher Desk';
+      }
+
+      const roomLabel = $('tablet-room-label');
+      if (roomLabel) roomLabel.textContent = hostState.roomCode;
+
+      const pausedBanner = $('tablet-paused-banner');
+      if (pausedBanner) pausedBanner.hidden = !hostState.paused;
+
+      const servingNum = $('tablet-serving-number');
+      const servingName = $('tablet-serving-name');
+      if (servingNum) {
+        servingNum.textContent = servingTicket ? `#${formatTicketNumber(servingTicket.number)}` : '--';
+      }
+      if (servingName) {
+        servingName.textContent = servingTicket ? servingTicket.name : 'Line clear';
+      }
+
+      const btnDone = $('btn-tablet-done');
+      const btnDoneLabel = $('btn-tablet-done-label');
+      if (btnDone) btnDone.disabled = hostState.queue.length === 0;
+      if (btnDoneLabel) {
+        btnDoneLabel.textContent = servingTicket
+          ? `Mark #${formatTicketNumber(servingTicket.number)} as Done`
+          : 'Mark as Done';
+      }
+
+      const queueMeta = $('tablet-queue-meta');
+      if (queueMeta) queueMeta.textContent = `${waitingCount} waiting · ${doneCount} served`;
+
+      const waitingLabel = $('tablet-waiting-count');
+      if (waitingLabel) waitingLabel.textContent = `${waitingCount} waiting`;
+
+      const waitingItems = hostState.queue.filter((t) => t.id !== (servingTicket && servingTicket.id));
+      const tabletEmpty = $('tablet-queue-empty');
+      const tabletList = $('tablet-queue-list');
+      if (tabletEmpty) {
+        tabletEmpty.hidden = waitingItems.length > 0;
+        const emptyP = tabletEmpty.querySelector('p');
+        if (emptyP) {
+          emptyP.textContent = servingTicket ? 'No one else waiting.' : 'No students waiting in line.';
+        }
+      }
+
+      if (tabletList) {
+        tabletList.textContent = '';
+        const now = Date.now();
+        for (const ticket of waitingItems) {
+          const numStr = formatTicketNumber(ticket.number);
+          const li = document.createElement('li');
+          li.className = 'queue-item';
+          li.dataset.ticketId = ticket.id;
+          li.dataset.status = ticket.status;
+
+          const stamp = document.createElement('span');
+          stamp.className = 'ticket-stamp';
+          stamp.textContent = `#${numStr}`;
+
+          const info = document.createElement('div');
+          info.className = 'queue-item-info';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'queue-item-name';
+          nameEl.textContent = ticket.name;
+
+          const metaEl = document.createElement('span');
+          metaEl.className = 'queue-item-meta';
+          metaEl.textContent = formatRelativeTime(ticket.joinedAt, now);
+
+          info.appendChild(nameEl);
+          info.appendChild(metaEl);
+
+          const actions = document.createElement('div');
+          actions.className = 'queue-item-actions';
+
+          const btnRowDone = document.createElement('button');
+          btnRowDone.type = 'button';
+          btnRowDone.className = 'btn-queue-action btn-done';
+          btnRowDone.dataset.action = 'done';
+          btnRowDone.textContent = 'Done';
+          btnRowDone.setAttribute('aria-label', `Mark ticket #${numStr} ${ticket.name} as done`);
+
+          actions.appendChild(btnRowDone);
+          li.appendChild(stamp);
+          li.appendChild(info);
+          li.appendChild(actions);
+          tabletList.appendChild(li);
+        }
+      }
+    }
+
+    function switchTeacherRoom(newRoomCode) {
+      const clean = normalizeRoomCode(newRoomCode);
+      if (!clean) return;
+      activeRoomCode = clean;
+      safeStorageSet(window.localStorage, STORAGE_KEYS.activeRoom, activeRoomCode);
+      hostState = loadHostState(activeRoomCode);
+      lastServingId = hostState.servingId;
+      renderTeacherView();
+      startTransportForRoom(activeRoomCode);
+      showToast(`Switched to room ${activeRoomCode}`);
+      announce(`Room switched to ${activeRoomCode}`, 'polite');
+    }
+
+    function wireTeacherEvents() {
+      function handleNextDoneClick() {
+        const res = nextDone(hostState);
+        if (!res.changed) return;
+        const nextServing = res.state.queue.find((t) => t.id === res.state.servingId);
+        const msg = nextServing
+          ? `Now serving ticket #${formatTicketNumber(nextServing.number)} ${nextServing.name}`
+          : `Marked ticket #${formatTicketNumber(res.record.number)} done. Line is clear.`;
+        commitHostState(res.state, {
+          sound: true,
+          announceText: msg,
+          priority: 'assertive'
+        });
+      }
+
+      function handleQueueListClick(e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const row = btn.closest('li[data-ticket-id]');
+        if (!row) return;
+        const ticketId = row.dataset.ticketId;
+        const action = btn.dataset.action;
+
+        if (action === 'done') {
+          const res = markTicketDone(hostState, ticketId);
+          if (res.changed) {
+            const nextServing = res.state.queue.find((t) => t.id === res.state.servingId);
+            commitHostState(res.state, {
+              sound: true,
+              announceText: nextServing
+                ? `Ticket #${formatTicketNumber(res.record.number)} done. Now serving #${formatTicketNumber(nextServing.number)} ${nextServing.name}.`
+                : `Ticket #${formatTicketNumber(res.record.number)} marked done.`,
+              priority: 'polite'
+            });
+          }
+        } else if (action === 'call') {
+          const res = callTicket(hostState, ticketId);
+          if (res.changed) {
+            const target = res.state.queue.find((t) => t.id === ticketId);
+            commitHostState(res.state, {
+              sound: true,
+              announceText: target
+                ? `Calling ticket #${formatTicketNumber(target.number)} ${target.name} now`
+                : 'Called ticket',
+              priority: 'assertive'
+            });
+          }
+        } else if (action === 'remove') {
+          const res = removeTicket(hostState, ticketId, 'skipped');
+          if (res.changed) {
+            commitHostState(res.state, {
+              sound: false,
+              announceText: `Removed ticket #${formatTicketNumber(res.record.number)} ${res.record.name}`,
+              priority: 'polite'
+            });
+          }
+        }
+      }
+
+      const btnNextDone = $('btn-next-done');
+      if (btnNextDone) btnNextDone.addEventListener('click', handleNextDoneClick);
+
+      const btnTabletDone = $('btn-tablet-done');
+      if (btnTabletDone) btnTabletDone.addEventListener('click', handleNextDoneClick);
+
+      const btnPause = $('btn-pause');
+      if (btnPause) {
+        btnPause.addEventListener('click', () => {
+          const res = setPaused(hostState, !hostState.paused);
+          if (res.changed) {
+            commitHostState(res.state, {
+              announceText: res.state.paused ? 'Line paused' : 'Line resumed',
+              priority: 'polite'
+            });
+          }
+        });
+      }
+
+      const btnSound = $('btn-sound');
+      if (btnSound) {
+        btnSound.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          safeStorageSet(window.localStorage, STORAGE_KEYS.sound, String(soundEnabled));
+          renderTeacherView();
+          if (soundEnabled) playBrassBell({ gentle: true });
+          announce(soundEnabled ? 'Bell sound enabled' : 'Bell sound muted', 'polite');
+        });
+      }
+
+      const queueList = $('queue-list');
+      if (queueList) queueList.addEventListener('click', handleQueueListClick);
+
+      const tabletQueueList = $('tablet-queue-list');
+      if (tabletQueueList) tabletQueueList.addEventListener('click', handleQueueListClick);
+
+      // Manual walk-up add
+      const formManual = $('form-manual-add');
+      const manualInput = $('manual-student-name');
+      const btnManual = $('btn-manual-add');
+      wireFormValidation(manualInput, (val) => (sanitizeName(val) ? '' : 'Enter a student name'));
+      if (formManual && manualInput) {
+        formManual.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = sanitizeName(manualInput.value);
+          if (!name) {
+            setFieldError(manualInput, 'Enter a student name');
+            manualInput.focus();
+            return;
+          }
+          setFieldError(manualInput, '');
+          briefDisableButton(btnManual, 300);
+          const res = joinQueue(hostState, { name, manual: true });
+          if (res.changed) {
+            formManual.reset();
+            commitHostState(res.state, {
+              sound: res.state.servingId === res.ticket.id,
+              announceText: `Added ticket #${formatTicketNumber(res.ticket.number)} for ${res.ticket.name}`,
+              priority: 'polite'
+            });
+          }
+        });
+      }
+
+      // Reset dialog
+      const dialogReset = $('dialog-reset');
+      const btnReset = $('btn-reset');
+      if (btnReset && dialogReset) {
+        btnReset.addEventListener('click', () => {
+          dialogReset.returnValue = '';
+          dialogReset.showModal();
+        });
+        dialogReset.addEventListener('close', () => {
+          const ret = dialogReset.returnValue;
+          dialogReset.returnValue = '';
+          if (ret === 'confirm') {
+            const res = resetQueue(hostState);
+            commitHostState(res.state, {
+              sound: false,
+              announceText: 'Queue reset to #01',
+              priority: 'assertive'
+            });
+            showToast('Queue reset to #01');
+          }
+        });
+      }
+
+      // Room code & teacher details dialog
+      const dialogRoom = $('dialog-room');
+      const btnRoomCode = $('btn-room-code');
+      const formRoom = $('form-room-code');
+      const inputRoomTeacher = $('input-room-teacher');
+      const inputRoom = $('input-room-code');
+      const linkTestStudent = $('link-test-student');
+
+      function updateTestLink(code) {
+        if (!linkTestStudent) return;
+        const clean = normalizeRoomCode(code) || activeRoomCode;
+        linkTestStudent.href = `?room=${encodeURIComponent(clean)}`;
+      }
+
+      wireFormValidation(inputRoom, (val) =>
+        normalizeRoomCode(val) ? '' : 'Enter a valid room code (letters, numbers, or hyphens)'
+      );
+      if (inputRoom) {
+        inputRoom.addEventListener('input', () => updateTestLink(inputRoom.value));
+      }
+      if (btnRoomCode && dialogRoom) {
+        btnRoomCode.addEventListener('click', () => {
+          if (inputRoomTeacher) {
+            inputRoomTeacher.value = (hostState && hostState.teacherName) || '';
+          }
+          if (inputRoom) {
+            inputRoom.value = activeRoomCode;
+            setFieldError(inputRoom, '');
+          }
+          updateTestLink(activeRoomCode);
+          dialogRoom.returnValue = '';
+          dialogRoom.showModal();
+        });
+      }
+      if (formRoom && inputRoom && dialogRoom) {
+        formRoom.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const clean = normalizeRoomCode(inputRoom.value);
+          if (!clean) {
+            setFieldError(inputRoom, 'Enter a valid room code');
+            inputRoom.focus();
+            return;
+          }
+          const nextTeacherName = sanitizeName(inputRoomTeacher ? inputRoomTeacher.value : '');
+          safeStorageSet(window.localStorage, STORAGE_KEYS.teacherName, nextTeacherName);
+          safeStorageSet(window.localStorage, STORAGE_KEYS.setupDone, '1');
+          setFieldError(inputRoom, '');
+          dialogRoom.close('saved');
+          if (clean !== activeRoomCode) {
+            switchTeacherRoom(clean);
+          }
+          const nameRes = setTeacherName(hostState, nextTeacherName);
+          if (nameRes.changed) {
+            commitHostState(nameRes.state, {
+              announceText: `Updated desk to ${nextTeacherName || 'default'}`,
+              priority: 'polite'
+            });
+          } else {
+            renderTeacherView();
+          }
+        });
+      }
+
+      // First-boot Teacher / Room Setup dialog
+      const dialogSetup = $('dialog-setup');
+      const formSetup = $('form-setup');
+      const inputSetupTeacher = $('input-setup-teacher');
+      const inputSetupRoom = $('input-setup-room');
+      const inputSetupIp = $('input-setup-ip');
+      const btnSetupSkip = $('btn-setup-skip');
+
+      if (dialogSetup && formSetup && inputSetupTeacher && inputSetupRoom) {
+        let roomEditedManually = false;
+        wireFormValidation(inputSetupTeacher, (val) =>
+          sanitizeName(val) ? '' : 'Enter your name or class title'
+        );
+        wireFormValidation(inputSetupRoom, (val) =>
+          normalizeRoomCode(val) ? '' : 'Enter a room code (letters, numbers, or hyphens)'
+        );
+
+        inputSetupTeacher.addEventListener('input', () => {
+          if (!roomEditedManually) {
+            const suggested = suggestRoomCodeFromName(inputSetupTeacher.value);
+            if (suggested) {
+              inputSetupRoom.value = suggested;
+              setFieldError(inputSetupRoom, '');
+            }
+          }
+        });
+        inputSetupRoom.addEventListener('input', () => {
+          roomEditedManually = Boolean(inputSetupRoom.value.trim());
+        });
+
+        formSetup.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const teacherName = sanitizeName(inputSetupTeacher.value);
+          const roomCode = normalizeRoomCode(inputSetupRoom.value);
+          if (!teacherName) {
+            setFieldError(inputSetupTeacher, 'Enter your name or class title');
+            inputSetupTeacher.focus();
+            return;
+          }
+          if (!roomCode) {
+            setFieldError(inputSetupRoom, 'Enter a room code (letters, numbers, or hyphens)');
+            inputSetupRoom.focus();
+            return;
+          }
+          safeStorageSet(window.localStorage, STORAGE_KEYS.teacherName, teacherName);
+          safeStorageSet(window.localStorage, STORAGE_KEYS.setupDone, '1');
+          if (inputSetupIp && inputSetupIp.value.trim()) {
+            safeStorageSet(window.localStorage, STORAGE_KEYS.customUrl, inputSetupIp.value.trim());
+          }
+          dialogSetup.close('saved');
+          if (roomCode !== activeRoomCode) {
+            switchTeacherRoom(roomCode);
+          }
+          const nameRes = setTeacherName(hostState, teacherName);
+          if (nameRes.changed) {
+            commitHostState(nameRes.state, {
+              announceText: `Desk ready for ${teacherName} in room ${roomCode}`,
+              priority: 'polite'
+            });
+          } else {
+            renderTeacherView();
+          }
+        });
+
+        if (btnSetupSkip) {
+          btnSetupSkip.addEventListener('click', () => {
+            safeStorageSet(window.localStorage, STORAGE_KEYS.setupDone, '1');
+            dialogSetup.close('skipped');
+          });
+        }
+
+        if (!isTabletView && !isPairedTeacherUrl && safeStorageGet(window.localStorage, STORAGE_KEYS.setupDone) !== '1') {
+          inputSetupTeacher.value = (hostState && hostState.teacherName) || '';
+          inputSetupRoom.value = activeRoomCode;
+          syncSetupIpBanner();
+          dialogSetup.returnValue = '';
+          dialogSetup.showModal();
+        }
+      }
+
+      // Poster dialog
+      const dialogPoster = $('dialog-poster');
+      const btnPrintQr = $('btn-print-qr');
+      const inputCustomUrl = $('input-custom-url');
+      const btnTriggerPrint = $('btn-trigger-print');
+
+      if (btnPrintQr && dialogPoster) {
+        btnPrintQr.addEventListener('click', () => {
+          syncPosterAndPrint();
+          dialogPoster.returnValue = '';
+          dialogPoster.showModal();
+        });
+      }
+
+      // Teacher Tablet QR dialog
+      const dialogTabletQr = $('dialog-tablet-qr');
+      const btnTabletQr = $('btn-tablet-qr');
+      if (btnTabletQr && dialogTabletQr) {
+        btnTabletQr.addEventListener('click', () => {
+          syncTabletQrDialog();
+          dialogTabletQr.returnValue = '';
+          dialogTabletQr.showModal();
+        });
+      }
+      if (inputCustomUrl) {
+        inputCustomUrl.addEventListener('input', () => {
+          safeStorageSet(window.localStorage, STORAGE_KEYS.customUrl, inputCustomUrl.value.trim());
+          syncPosterAndPrint();
+        });
+      }
+      if (btnTriggerPrint) {
+        btnTriggerPrint.addEventListener('click', () => {
+          syncPosterAndPrint();
+          window.print();
+        });
+      }
+
+      // Keep print poster synced right before browser print command (Ctrl+P)
+      window.addEventListener('beforeprint', () => syncPosterAndPrint());
+
+      // Refresh relative timestamps every 30 seconds
+      window.setInterval(() => renderTeacherView(), 30000);
+
+      // Screen Wake Lock
+      async function requestWakeLock() {
+        if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        } catch (_) {}
+      }
+      requestWakeLock();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          if (!wakeLockSentinel || wakeLockSentinel.released) requestWakeLock();
+        }
+      });
+    }
+
+    // ========================================================================
+    // 7. STUDENT VIEW RENDERING & RELIABLE JOIN
+    // ========================================================================
+
+    function stopJoinRetry() {
+      if (joinRetryTimer) {
+        clearInterval(joinRetryTimer);
+        joinRetryTimer = null;
+      }
+    }
+
+    function sendJoinAttempt() {
+      if (!pendingJoin) return;
+      sendPacket({
+        type: 'JOIN',
+        reqId: pendingJoin.reqId,
+        clientId: pendingJoin.clientId,
+        name: pendingJoin.name
+      });
+    }
+
+    function startJoinRetry(name) {
+      stopJoinRetry();
+      pendingJoin = {
+        reqId: makeReqId(),
+        clientId: studentClientId,
+        name
+      };
+      sendJoinAttempt();
+      joinRetryTimer = window.setInterval(() => {
+        if (!pendingJoin) {
+          stopJoinRetry();
+          return;
+        }
+        sendJoinAttempt();
+      }, 2500);
+    }
+
+    function applyStudentRemoteState(state) {
+      if (!state || state.roomCode !== activeRoomCode) return;
+      if (studentState && typeof state.version === 'number' && typeof studentState.version === 'number') {
+        if (state.version < studentState.version && state.updatedAt <= studentState.updatedAt) {
+          return;
+        }
+      }
+
+      const prevServing = lastServingId;
+      studentState = state;
+      lastServingId = state.servingId || null;
+
+      const myTicket = (state.queue || []).find((t) => t.clientId === studentClientId) || null;
+      if (myTicket) {
+        lastKnownTicketId = myTicket.id;
+        safeStorageSet(window.sessionStorage, STORAGE_KEYS.studentTicket, lastKnownTicketId);
+        pendingJoin = null;
+        stopJoinRetry();
+
+        // Transition into serving -> chime + vibrate
+        if (state.servingId === myTicket.id && prevServing !== myTicket.id) {
+          playBrassBell({ gentle: true });
+          if (typeof navigator.vibrate === 'function') {
+            try {
+              navigator.vibrate([180, 90, 180]);
+            } catch (_) {}
+          }
+          announce(`Ticket #${formatTicketNumber(myTicket.number)}, it is your turn now!`, 'assertive');
+        }
+      } else if (pendingJoin && state.paused) {
+        // Teacher paused line before join succeeded
+        pendingJoin = null;
+        stopJoinRetry();
+        showToast('Line is currently paused by the teacher');
+      }
+
+      renderStudentView();
+    }
+
+    function computeAheadCount(queue, servingId, myTicket) {
+      if (myTicket.id === servingId) return 0;
+      let ahead = 0;
+      if (servingId && queue.some((t) => t.id === servingId)) {
+        ahead += 1;
+      }
+      for (const t of queue) {
+        if (t.id === myTicket.id) break;
+        if (t.id !== servingId) ahead += 1;
+      }
+      return ahead;
+    }
+
+    function renderStudentView() {
+      if (isTeacher) return;
+
+      const teacherName = studentState ? sanitizeName(studentState.teacherName || '') : '';
+      const stuTeacherEl = $('student-teacher-name');
+      const stuTeacherSep = $('student-teacher-sep');
+      if (stuTeacherEl) {
+        stuTeacherEl.hidden = !teacherName;
+        stuTeacherEl.textContent = teacherName;
+      }
+      if (stuTeacherSep) {
+        stuTeacherSep.hidden = !teacherName;
+      }
+
+      const roomLabel = $('student-room-label');
+      if (roomLabel) roomLabel.textContent = activeRoomCode;
+
+      const joinPanel = $('student-join-panel');
+      const pausedPanel = $('student-paused-panel');
+      const ticketPanel = $('student-ticket-panel');
+      const donePanel = $('student-done-panel');
+
+      const queue = studentState ? studentState.queue || [] : [];
+      const completed = studentState ? studentState.completed || [] : [];
+      const servingTicket = studentState
+        ? queue.find((t) => t.id === studentState.servingId) || null
+        : null;
+      const myTicket = queue.find((t) => t.clientId === studentClientId) || null;
+      const doneRecord =
+        !myTicket && lastKnownTicketId
+          ? completed.find((c) => c.id === lastKnownTicketId || c.clientId === studentClientId)
+          : null;
+
+      const previewEl = $('student-now-serving-preview');
+      if (previewEl) {
+        if (!studentState) {
+          previewEl.textContent = 'Connecting to desk…';
+        } else if (servingTicket) {
+          previewEl.textContent = `Now serving: #${formatTicketNumber(servingTicket.number)} · ${queue.length} in line`;
+        } else {
+          previewEl.textContent = 'Line is open — no one waiting';
+        }
+      }
+
+      if (joinPanel) joinPanel.hidden = true;
+      if (pausedPanel) pausedPanel.hidden = true;
+      if (ticketPanel) ticketPanel.hidden = true;
+      if (donePanel) donePanel.hidden = true;
+
+      if (myTicket) {
+        if (ticketPanel) ticketPanel.hidden = false;
+        const ahead = computeAheadCount(queue, studentState.servingId, myTicket);
+        const turn = ahead === 0 ? 'now' : ahead === 1 ? 'next' : 'waiting';
+
+        const banner = $('ticket-status-banner');
+        if (banner) {
+          banner.dataset.turn = turn;
+          banner.textContent =
+            turn === 'now'
+              ? 'Your Turn — Step to Desk'
+              : turn === 'next'
+              ? 'You Are Next in Line'
+              : 'Ticket Held — Waiting';
+        }
+
+        const numEl = $('ticket-number');
+        if (numEl) numEl.textContent = `#${formatTicketNumber(myTicket.number)}`;
+
+        const holderEl = $('ticket-holder-name');
+        if (holderEl) holderEl.textContent = myTicket.name;
+
+        const nowServingEl = $('ticket-now-serving');
+        if (nowServingEl) {
+          nowServingEl.textContent = servingTicket
+            ? `#${formatTicketNumber(servingTicket.number)}`
+            : '--';
+        }
+
+        const aheadEl = $('ticket-ahead-text');
+        if (aheadEl) {
+          aheadEl.textContent =
+            turn === 'now'
+              ? 'Your number is on the desk counter now.'
+              : ahead === 1
+              ? '1 person ahead of you.'
+              : `${ahead} people ahead of you.`;
+        }
+
+        const serialEl = $('ticket-serial');
+        if (serialEl) {
+          const roomLabel = /^ROOM[-_\s]/i.test(activeRoomCode)
+            ? activeRoomCode
+            : `ROOM ${activeRoomCode}`;
+          serialEl.textContent = `${roomLabel} · ${myTicket.id.slice(-6).toUpperCase()}`;
+        }
+
+        document.title =
+          turn === 'now'
+            ? `Ticket #${formatTicketNumber(myTicket.number)} | Your Turn!`
+            : `Ticket #${formatTicketNumber(myTicket.number)} | Waiting in Queue`;
+      } else if (doneRecord) {
+        if (donePanel) donePanel.hidden = false;
+        const doneNum = $('done-ticket-number');
+        if (doneNum) doneNum.textContent = `#${formatTicketNumber(doneRecord.number)}`;
+        const doneMsg = $('done-message');
+        if (doneMsg) {
+          if (doneRecord.status === 'done') {
+            doneMsg.textContent = 'Your turn has been marked complete.';
+          } else if (doneRecord.status === 'left') {
+            doneMsg.textContent = 'You left the line.';
+          } else {
+            doneMsg.textContent = 'Your ticket was removed from the line.';
+          }
+        }
+        document.title = `Ticket #${formatTicketNumber(doneRecord.number)} | Complete`;
+      } else if (studentState && studentState.paused) {
+        if (pausedPanel) pausedPanel.hidden = false;
+        document.title = `Line Paused | ${activeRoomCode}`;
+      } else {
+        if (joinPanel) joinPanel.hidden = false;
+        const btnPull = $('btn-pull-ticket');
+        if (btnPull) {
+          btnPull.textContent = pendingJoin ? 'Pulling Ticket…' : 'Pull Ticket';
+        }
+        document.title = `Pull a Ticket | ${activeRoomCode}`;
+      }
+    }
+
+    function wireStudentEvents() {
+      const formJoin = $('form-student-join');
+      const inputName = $('student-name');
+      const btnPull = $('btn-pull-ticket');
+
+      wireFormValidation(inputName, (val) => (sanitizeName(val) ? '' : 'Please enter your name'));
+
+      if (formJoin && inputName) {
+        formJoin.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = sanitizeName(inputName.value);
+          if (!name) {
+            setFieldError(inputName, 'Please enter your name');
+            inputName.focus();
+            return;
+          }
+          setFieldError(inputName, '');
+          briefDisableButton(btnPull, 450);
+          lastKnownTicketId = null;
+          safeStorageSet(window.sessionStorage, STORAGE_KEYS.studentTicket, '');
+          formJoin.reset();
+          startJoinRetry(name);
+          renderStudentView();
+          announce(`Requesting ticket for ${name}`, 'polite');
+        });
+      }
+
+      const btnLeave = $('btn-leave-line');
+      if (btnLeave) {
+        btnLeave.addEventListener('click', () => {
+          stopJoinRetry();
+          pendingJoin = null;
+          sendPacket({
+            type: 'LEAVE',
+            reqId: makeReqId(),
+            clientId: studentClientId,
+            ticketId: lastKnownTicketId
+          });
+          announce('Leaving the queue', 'polite');
+        });
+      }
+
+      const btnRejoin = $('btn-rejoin');
+      if (btnRejoin) {
+        btnRejoin.addEventListener('click', () => {
+          lastKnownTicketId = null;
+          safeStorageSet(window.sessionStorage, STORAGE_KEYS.studentTicket, '');
+          if (formJoin) formJoin.reset();
+          renderStudentView();
+          const input = $('student-name');
+          if (input) input.focus();
+        });
+      }
+    }
+
+    // Lifecycle reconnect & resync for both roles
+    function handleResync() {
+      if (transport.closed) return;
+      if (navigator.onLine !== false) {
+        if (!transport.peerConnected && !transport.peer) setupLayerB();
+        if (!transport.mqttConnected && !transport.mqttClient) setupLayerC();
+      }
+      if (isTeacher) {
+        broadcastHostState();
+      } else {
+        sendPacket({ type: 'PING' });
+        if (pendingJoin) sendJoinAttempt();
+      }
+      updateSyncBadge();
+    }
+
+    window.addEventListener('online', handleResync);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') handleResync();
+    });
+
+    // Boot appropriate view
+    if (isTeacher) {
+      wireTeacherEvents();
+      renderTeacherView();
+      detectDeviceLanIp();
+    } else {
+      wireStudentEvents();
+      renderStudentView();
+    }
+
+    startTransportForRoom(activeRoomCode);
+  }
+
+  // Auto-boot in browser environments
+  if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => initApp(), { once: true });
+    } else {
+      initApp();
+    }
+  }
+
+  // Export cleanly for Node testing without ES module syntax errors in <script>
+  const api = {
+    encodeQR,
+    renderQRSvg,
+    createInitialState,
+    normalizeRoomCode,
+    suggestRoomCodeFromName,
+    generateRoomCode,
+    computeRoomHash,
+    joinQueue,
+    nextDone,
+    markTicketDone,
+    callTicket,
+    removeTicket,
+    leaveQueue,
+    setPaused,
+    setTeacherName,
+    resetQueue,
+    formatTicketNumber,
+    formatRelativeTime,
+    isPrivateLanIpv4,
+    extractPrivateIpv4,
+    applyDetectedIpToBaseUrl,
+    resolveCustomBaseInput,
+    getStudentJoinUrl,
+    getTeacherJoinUrl,
+    shouldAcceptRemoteHostState,
+    resolveViewMode,
+    initApp
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+  globalScope.__DMV_ENGINE__ = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+
+</script>
+</body>
+</html>
